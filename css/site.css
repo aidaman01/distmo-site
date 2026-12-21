@@ -153,7 +153,8 @@ h1, h2, h3, p { margin: 0; }
 @media (max-height: 640px) { .hero-foot { display: none; } }
 
 /* ---------- ticker ---------- */
-.ticker { padding: 24px 0; border-block: 1px solid var(--line); overflow: hidden; display: grid; gap: 12px; }
+.ticker { padding: 24px 0; border-block: 1px solid var(--line); overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.ticker-label { color: var(--mute); font: 12px var(--mono); }
 .ticker-row { display: flex; gap: 12px; width: max-content; will-change: transform; }
 .chip {
   display: inline-flex; align-items: center; gap: 12px; padding: 10px 14px 10px 16px;
@@ -171,9 +172,7 @@ h1, h2, h3, p { margin: 0; }
 .win-bar { display: flex; align-items: center; gap: 14px; height: 46px; padding-inline: 16px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--mute); }
 .win-dots { display: flex; gap: 6px; } .win-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--s3); }
 .win-title { color: var(--soft); }
-.live { margin-left: auto; display: inline-flex; align-items: center; gap: 7px; color: var(--soft); }
-.live i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); animation: blink 1.4s steps(2) infinite; }
-.live.off i { animation: none; background: var(--llm); }
+.win-tag { margin-left: auto; color: var(--mute); font: 12px var(--mono); }
 @keyframes blink { 50% { opacity: .25 } }
 .sw { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
 .sw-a { background: var(--accent); } .sw-g { background: var(--llm); }

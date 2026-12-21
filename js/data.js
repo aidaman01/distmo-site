@@ -1,16 +1,17 @@
-/* Static content for the page. Sample tickets are illustrative, not customer data. */
+/* Static content for the page. All tickets and CSV rows are made-up samples, not customer data.
+   conf only sets the width of each row's confidence bar; no number is shown. */
 window.DISTMO = Object.freeze({
   tickets: [
-    { text: 'Water leaking through the ceiling in 3C', tag: 'Maintenance · urgent', conf: 0.97, a: ['#4821', 'ceiling leak, unit 2A'], b: ['#3307', 'water dripping from light fixture'] },
-    { text: 'Can we check in two hours early on Friday?', tag: 'Guest services', conf: 0.94, a: ['#2210', 'early check-in possible?'], b: ['#1984', 'arriving at 1pm instead of 3'] },
-    { text: 'Why did our HOA fee go up this quarter?', tag: 'Billing', conf: 0.91, a: ['#5512', 'dues increase explanation'], b: ['#5038', 'special assessment question'] },
+    { text: 'Water leaking through the ceiling in 3C', tag: 'Maintenance · urgent', conf: 0.97, a: 'ceiling leak, unit 2A', b: 'water dripping from light fixture' },
+    { text: 'Can we check in two hours early on Friday?', tag: 'Guest services', conf: 0.94, a: 'early check-in possible?', b: 'arriving at 1pm instead of 3' },
+    { text: 'Why did our HOA fee go up this quarter?', tag: 'Billing', conf: 0.91, a: 'dues increase explanation', b: 'special assessment question' },
     { text: 'Neighbour\u2019s dog again, and the gate code changed?', fallback: true, conf: 0.41 },
-    { text: 'Heater makes a banging noise every night', tag: 'Maintenance', conf: 0.95, a: ['#4102', 'radiator clanking at night'], b: ['#3891', 'loud noise from boiler'] },
-    { text: 'Lost my key fob, can I get a new one today?', tag: 'Access & keys', conf: 0.92, a: ['#2741', 'need replacement fob'], b: ['#2690', 'locked out, new key please'] },
-    { text: 'The wifi password in the guidebook is wrong', tag: 'Guest services', conf: 0.89, a: ['#1877', 'can\u2019t connect to wifi'], b: ['#1650', 'wifi code doesn\u2019t work'] },
+    { text: 'Heater makes a banging noise every night', tag: 'Maintenance', conf: 0.95, a: 'radiator clanking at night', b: 'loud noise from boiler' },
+    { text: 'Lost my key fob, can I get a new one today?', tag: 'Access & keys', conf: 0.92, a: 'need replacement fob', b: 'locked out, new key please' },
+    { text: 'The wifi password in the guidebook is wrong', tag: 'Guest services', conf: 0.89, a: 'can\u2019t connect to wifi', b: 'wifi code doesn\u2019t work' },
     { text: 'Who approves my patio renovation plan?', fallback: true, conf: 0.38 },
-    { text: 'Garbage pickup skipped our building again', tag: 'Vendors', conf: 0.9, a: ['#3402', 'trash not collected Tuesday'], b: ['#3170', 'missed recycling pickup'] },
-    { text: 'Late fee on my rent but I paid on the 1st', tag: 'Billing', conf: 0.93, a: ['#5390', 'charged late fee in error'], b: ['#5122', 'payment posted late'] }
+    { text: 'Garbage pickup skipped our building again', tag: 'Vendors', conf: 0.9, a: 'trash not collected Tuesday', b: 'missed recycling pickup' },
+    { text: 'Late fee on my rent but I paid on the 1st', tag: 'Billing', conf: 0.93, a: 'charged late fee in error', b: 'payment posted late' }
   ],
   columns: [
     { name: 'text', need: true, desc: 'The ticket, message or call summary' },
@@ -21,11 +22,11 @@ window.DISTMO = Object.freeze({
     { name: 'anything else', need: false, desc: 'Property, building, vendor, date' }
   ],
   csvRows: [
-    ['"Sink backed up in 12B"', 'maintenance', 'human', 'acme_pm', 'maintenance'],
-    ['"Need parking pass for guest"', 'access', 'llm', 'acme_pm', 'access'],
-    ['"Pool hours this weekend?"', 'amenities', 'human', 'oak_hoa', 'guest_services'],
-    ['"Refund for cancelled stay"', 'billing', 'human', 'bay_str', 'billing'],
-    ['"AC not cooling, 90 degrees"', 'maintenance', 'llm', 'bay_str', 'maintenance']
+    ['"Sink backed up in 12B"', 'maintenance', 'human', 'client_1', 'maintenance'],
+    ['"Need parking pass for guest"', 'access', 'llm', 'client_1', 'access'],
+    ['"Pool hours this weekend?"', 'amenities', 'human', 'client_2', 'guest_services'],
+    ['"Refund for cancelled stay"', 'billing', 'human', 'client_3', 'billing'],
+    ['"AC not cooling, 90 degrees"', 'maintenance', 'llm', 'client_3', 'maintenance']
   ],
   tiles: [
     { title: 'Test on tickets the model never saw', body: 'Held-out tickets labelled by your staff, scored once, after every setting is chosen.',

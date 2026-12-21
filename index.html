@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>distmo: small models that do your LLM's job</title>
-<meta name="claude:search" content="Marketing website for distmo, a startup that replaces LLM calls for ticket routing with a small model trained on a team's own routing history. Dark, cinematic landing page with a particle hero that condenses as you scroll, a live ticket-routing demo, animated benchmark results, a short founder section and a free pilot call to action. Startup landing page, SaaS website, AI product site.">
-<meta name="description" content="distmo trains a small model on how your staff already routed tickets. It costs less to run, gets your categories right more often and can run in your own cloud.">
+<meta name="claude:search" content="Marketing website for distmo, a startup that replaces LLM calls for ticket routing with a small model trained on a team's own routing history. Dark, cinematic landing page with a particle hero that condenses as you scroll, a sample ticket-routing demo, animated benchmark results, a short founder section and a free pilot call to action. Startup landing page, SaaS website, AI product site.">
+<meta name="description" content="distmo trains a small model on how your staff already routed tickets. It costs less to run, and it can run in your own cloud.">
 <link rel="canonical" href="https://distmo-site.vercel.app/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -68,17 +68,18 @@
         </div>
       </div>
       <div class="hero-foot wrap">
-        <div><b data-count="89.0" data-dec="1" data-suffix="%">89.0%</b><span>accuracy after 500 staff reviews</span></div>
-        <div><b class="dim" data-count="82.6" data-dec="1" data-suffix="%">82.6%</b><span>the LLM it replaced</span></div>
+        <div><b data-count="89.0" data-dec="1" data-suffix="%">89.0%</b><span>accuracy after a simulated 500-ticket review</span></div>
+        <div><b class="dim" data-count="82.6" data-dec="1" data-suffix="%">82.6%</b><span>the LLM (Claude&nbsp;Haiku)</span></div>
         <div><b data-count="23" data-suffix="×">23×</b><span>lower cost per request</span></div>
         <div class="scroll-hint" aria-hidden="true"><i></i>Scroll to distill</div>
-        <p class="hero-note">On Banking77, a public benchmark of banking questions. Our own measurements.</p>
+        <p class="hero-note">Public benchmark (Banking77), our own measurements. 23× on a fully used GPU.</p>
       </div>
     </div>
   </section>
 
   <!-- TICKER -->
-  <section class="ticker" aria-label="Example requests">
+  <section class="ticker" aria-label="Sample requests">
+    <p class="wrap ticker-label">Sample requests</p>
     <div class="ticker-row" data-marquee="1"></div>
     <div class="ticker-row" data-marquee="-1"></div>
   </section>
@@ -87,9 +88,9 @@
   <section class="section demo" id="demo">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker" data-reveal>Live routing</p>
+        <p class="kicker" data-reveal>Routing demo</p>
         <h2 class="h2" data-split>Every ticket lands on the right team, with the past tickets that prove it.</h2>
-        <p class="sub" data-reveal>When the model is unsure, the ticket goes to your LLM as it does today. Nothing is guessed.</p>
+        <p class="sub" data-reveal>The model answers when it's confident. Unsure tickets go to your LLM, as today.</p>
       </div>
 
       <div class="demo-grid" data-reveal>
@@ -97,7 +98,7 @@
           <div class="win-bar">
             <span class="win-dots"><i></i><i></i><i></i></span>
             <span class="win-title">Incoming requests</span>
-            <span class="live"><i></i>Live</span>
+            <span class="win-tag">Sample tickets</span>
           </div>
           <ol class="inbox-list" id="inboxList" aria-live="polite"></ol>
           <div class="inbox-foot">
@@ -145,7 +146,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker" data-reveal>Our measurements on a public benchmark</p>
-        <h2 class="h2" data-split>After staff reviewed 500 tickets, the small model beat the LLM by 6 points.</h2>
+        <h2 class="h2" data-split>After a simulated review of 500 tickets, the small model beat the LLM by 6 points.</h2>
       </div>
 
       <div class="bento">
@@ -163,7 +164,7 @@
               <b data-count="85.8" data-dec="1" data-suffix="%">85.8%</b>
             </div>
             <div class="race-row">
-              <span class="race-name">distmo, after 500 reviews</span>
+              <span class="race-name">distmo, after simulated review</span>
               <div class="race-track"><i class="race-bar acc" style="--w:88.98"></i></div>
               <b class="hot" data-count="89.0" data-dec="1" data-suffix="%">89.0%</b>
             </div>
@@ -188,7 +189,7 @@
             <p class="queue-count"><b id="queueCount">304</b><span> of 500 fixed</span></p>
           </div>
           <div class="queue-grid" id="queueGrid" aria-hidden="true"></div>
-          <p class="card-note">The queue picked the 500 tickets the model was least sure about. Staff found 304 with wrong labels. Fixing them took the model from 85.8% to 89.0%.</p>
+          <p class="card-note">The queue picked the 500 tickets the model was least sure about. In a simulated review using the dataset's human labels, 304 of the 500 had wrong labels. Fixing them took the model from 85.8% to 89.0%.</p>
         </article>
 
         <article class="card card-fall" data-reveal data-spot style="--d:.1s">
@@ -247,7 +248,7 @@
             <li class="step" data-step="2">
               <span class="step-bar"><i></i></span>
               <h3>Improve every week</h3>
-              <p>Unsure answers go back to your LLM and into a short review queue. Your staff's corrections retrain the model weekly.</p>
+              <p>Unsure answers go back to your LLM and into a short review queue. Your staff's corrections can retrain the model weekly.</p>
             </li>
           </ol>
         </div>
@@ -289,7 +290,7 @@
               <text class="ch-lab" x="80" y="92" text-anchor="middle">85.8%</text>
               <text class="ch-lab hot" x="340" y="38" text-anchor="middle">89.0%</text>
               <text class="ch-ax" x="80" y="226" text-anchor="middle">before review</text>
-              <text class="ch-ax" x="340" y="226" text-anchor="middle">after 500 reviews</text>
+              <text class="ch-ax" x="340" y="226" text-anchor="middle">after simulated review</text>
             </svg>
           </div>
         </div>

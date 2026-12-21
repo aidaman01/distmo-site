@@ -14,15 +14,14 @@
   const $ = (id) => document.getElementById(id);
 
   const at = (k) => POOL[((head - k) % POOL.length + POOL.length) % POOL.length];
-  const ticketId = (k) => `#${String(6000 + ((head - k) * 37 + 913) % 3000)}`;
 
   function rowHtml(item, k, cls) {
     const fb = !!item.fallback;
     const tag = fb ? 'Sent to your LLM' : item.tag;
     return `<li class="row ${fb ? 'fb' : ''} ${cls}">
-      <div class="row-text"><small>${esc(ticketId(k))}</small>${esc(item.text)}</div>
+      <div class="row-text"><small>Sample ticket</small>${esc(item.text)}</div>
       <span class="row-tag">${esc(tag)}</span>
-      <div class="row-conf"><span>${item.conf.toFixed(2)}</span><span class="meter"><i style="--c:${item.conf}"></i></span></div>
+      <div class="row-conf"><span>${fb ? 'unsure' : 'confident'}</span><span class="meter"><i style="--c:${item.conf}"></i></span></div>
       <span class="scan-label">routing…</span>
     </li>`;
   }
@@ -49,8 +48,9 @@
     if (!panel) return;
     $('whyTag').textContent = item.tag;
     $('whyQ').textContent = `\u201C${item.text}\u201D`;
-    $('whyA').innerHTML = `<small>${esc(item.a[0])} \u2192 ${esc(item.tag)}</small>\u201C${esc(item.a[1])}\u201D`;
-    $('whyB').innerHTML = `<small>${esc(item.b[0])} \u2192 ${esc(item.tag)}</small>\u201C${esc(item.b[1])}\u201D`;
+    const ref = (text) => `<small>Past ticket \u2192 ${esc(item.tag)}</small>\u201C${esc(text)}\u201D`;
+    $('whyA').innerHTML = ref(item.a);
+    $('whyB').innerHTML = ref(item.b);
     panel.classList.remove('pulse');
     void panel.offsetWidth; // restart the CSS animation
     panel.classList.add('pulse');
@@ -79,12 +79,10 @@
   function initControls() {
     const toggle = $('demoToggle');
     const next = $('demoNext');
-    const live = document.querySelector('.inbox .live');
     if (toggle) toggle.addEventListener('click', () => {
       paused = !paused;
       toggle.textContent = paused ? 'Play' : 'Pause';
       toggle.setAttribute('aria-pressed', String(paused));
-      if (live) live.classList.toggle('off', paused);
       schedule();
     });
     if (next) next.addEventListener('click', () => { tick(); schedule(); });
