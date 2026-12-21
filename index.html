@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>distmo: small models that do your LLM's job</title>
+<meta name="claude:search" content="Marketing website for distmo, a startup that replaces LLM calls for ticket routing with a small model trained on a team's own routing history. Dark, cinematic landing page with a particle hero that condenses as you scroll, a live ticket-routing demo, animated benchmark results, a short founder section and a free pilot call to action. Startup landing page, SaaS website, AI product site.">
+<meta name="description" content="distmo trains a small model on how your staff already routed tickets. It costs less to run, gets your categories right more often and can run in your own cloud.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<script>
+  /* Reveal start states only apply with JS; if the scripts never boot, show everything. */
+  document.documentElement.classList.add('js');
+  setTimeout(function () { var r = document.documentElement; if (!r.classList.contains('booted')) r.classList.remove('js'); }, 2500);
+</script>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="#top" aria-label="distmo home"><i class="brand-dot"></i>distmo</a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="#demo">Demo</a>
+    <a href="#results">Results</a>
+    <a href="#how">How it works</a>
+    <a href="#pilot">Pilot</a>
+  </nav>
+  <a class="btn btn-white btn-sm" href="#cta" data-magnetic>Get a free pilot</a>
+</header>
+
+<main id="top">
+
+  <!-- HERO: particle cloud distills into a small orb as you scroll -->
+  <section class="hero" id="hero" data-scene="hero">
+    <div class="hero-sticky">
+      <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="hero-label hero-label-llm" id="labelLlm">Your LLM<br><span>huge, general, paid per call</span></div>
+      <div class="hero-label hero-label-orb" id="labelOrb">distmo<br><span>small, trained on your tickets</span></div>
+      <div class="hero-copy wrap">
+        <p class="kicker">For property management, HOA and short-term rental software</p>
+        <h1 class="h-hero">Your LLM's job, done by a small model that learns from your team.</h1>
+        <p class="lede">You pay an LLM to sort tickets, guest messages and calls into teams. distmo trains a small model on how your staff already routed them: cheaper to run, right more often, and it can run in your own cloud.</p>
+        <div class="hero-cta">
+          <a class="btn btn-white" href="#cta" data-magnetic>Get a free pilot <span class="arrow">→</span></a>
+          <a class="btn btn-ghost" href="#results">See the benchmark</a>
+        </div>
+      </div>
+      <div class="hero-foot wrap">
+        <div><b data-count="89.0" data-dec="1" data-suffix="%">0</b><span>accuracy after 500 staff reviews</span></div>
+        <div><b class="dim" data-count="82.6" data-dec="1" data-suffix="%">0</b><span>the LLM it replaced</span></div>
+        <div><b data-count="23" data-suffix="×">0</b><span>lower cost per request</span></div>
+        <div class="scroll-hint" aria-hidden="true"><i></i>Scroll to distill</div>
+        <p class="hero-note">On Banking77, a public benchmark of banking questions. Our own measurements.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TICKER -->
+  <section class="ticker" aria-label="Example requests">
+    <div class="ticker-row" data-marquee="1"></div>
+    <div class="ticker-row" data-marquee="-1"></div>
+  </section>
+
+  <!-- DEMO -->
+  <section class="section demo" id="demo">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker" data-reveal>Live routing</p>
+        <h2 class="h2" data-split>Every ticket lands on the right team, with the past tickets that prove it.</h2>
+        <p class="sub" data-reveal>When the model is unsure, the ticket goes to your LLM as it does today. Nothing is guessed.</p>
+      </div>
+
+      <div class="demo-grid" data-reveal>
+        <div class="window inbox">
+          <div class="win-bar">
+            <span class="win-dots"><i></i><i></i><i></i></span>
+            <span class="win-title">Incoming requests</span>
+            <span class="live"><i></i>Live</span>
+          </div>
+          <ol class="inbox-list" id="inboxList" aria-live="polite"></ol>
+          <div class="inbox-foot">
+            <div class="legend-row">
+              <span><i class="sw sw-a"></i>Answered by distmo</span>
+              <span><i class="sw sw-g"></i>Unsure, sent to your LLM</span>
+            </div>
+            <div class="demo-ctrl">
+              <button class="btn btn-ghost btn-sm" id="demoToggle" type="button" aria-pressed="false">Pause</button>
+              <button class="btn btn-ghost btn-sm" id="demoNext" type="button">Next ticket</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="window why" id="whyPanel">
+          <div class="win-bar"><span class="win-title">Why this team</span></div>
+          <div class="why-body">
+            <p class="why-tag"><i class="sw sw-a"></i><span id="whyTag">Maintenance</span></p>
+            <p class="why-q" id="whyQ">“Water leaking through the ceiling in 3C”</p>
+            <svg class="why-lines" viewBox="0 0 100 60" preserveAspectRatio="none" aria-hidden="true">
+              <path id="whyPath1" d="M50 0 C50 25, 20 25, 20 60"/>
+              <path id="whyPath2" d="M50 0 C50 25, 80 25, 80 60"/>
+            </svg>
+            <div class="why-refs">
+              <div class="ref" id="whyA"></div>
+              <div class="ref" id="whyB"></div>
+            </div>
+            <p class="why-note">Closest past tickets your staff routed. Every answer can be checked against them.</p>
+          </div>
+        </div>
+      </div>
+      <p class="fine" data-reveal>Illustration with sample tickets.</p>
+    </div>
+  </section>
+
+  <!-- STATEMENT: words light up with scroll -->
+  <section class="statement" data-scene="statement">
+    <div class="wrap">
+      <p class="statement-text" id="statement">We don't check your LLM. On routing, you stop needing it.</p>
+    </div>
+  </section>
+
+  <!-- RESULTS -->
+  <section class="section results" id="results">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker" data-reveal>Our measurements on a public benchmark</p>
+        <h2 class="h2" data-split>After staff reviewed 500 tickets, the small model beat the LLM by 6 points.</h2>
+      </div>
+
+      <div class="bento">
+        <article class="card card-acc" data-reveal data-spot>
+          <h3 class="card-h">Accuracy on held-out tickets</h3>
+          <div class="race" id="race">
+            <div class="race-row">
+              <span class="race-name">Claude Haiku, few-shot</span>
+              <div class="race-track"><i class="race-bar llm" style="--w:82.64"></i></div>
+              <b data-count="82.6" data-dec="1" data-suffix="%">0</b>
+            </div>
+            <div class="race-row">
+              <span class="race-name">distmo, before review</span>
+              <div class="race-track"><i class="race-bar mid" style="--w:85.75"></i></div>
+              <b data-count="85.8" data-dec="1" data-suffix="%">0</b>
+            </div>
+            <div class="race-row">
+              <span class="race-name">distmo, after 500 reviews</span>
+              <div class="race-track"><i class="race-bar acc" style="--w:88.98"></i></div>
+              <b class="hot" data-count="89.0" data-dec="1" data-suffix="%">0</b>
+            </div>
+          </div>
+          <p class="delta"><span>+6.3 points</span> over the LLM. Mean of 3 runs on the same test tickets.</p>
+        </article>
+
+        <article class="card card-cost" data-reveal data-spot style="--d:.1s">
+          <h3 class="card-h">Cost per 1,000 requests</h3>
+          <div class="big"><b data-count="23" data-suffix="×">0</b><span>lower</span></div>
+          <div class="coins" id="coins" aria-hidden="true"></div>
+          <div class="legend-row">
+            <span><i class="sw sw-g"></i>LLM $0.0625</span>
+            <span><i class="sw sw-a"></i>distmo $0.0027</span>
+          </div>
+          <p class="card-note">On a fully used GPU, including the 4.2% of requests that still go to the LLM when the model is unsure.</p>
+        </article>
+
+        <article class="card card-queue" data-reveal data-spot data-scene="queue">
+          <div class="queue-head">
+            <h3 class="card-h">Review queue</h3>
+            <p class="queue-count"><b id="queueCount">0</b><span> of 500 fixed</span></p>
+          </div>
+          <div class="queue-grid" id="queueGrid" aria-hidden="true"></div>
+          <p class="card-note">The queue picked the 500 tickets the model was least sure about. Staff found 304 with wrong labels. Fixing them took the model from 85.8% to 89.0%.</p>
+        </article>
+
+        <article class="card card-fall" data-reveal data-spot style="--d:.1s">
+          <h3 class="card-h">Sent back to the LLM</h3>
+          <div class="ring-wrap">
+            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
+              <circle cx="60" cy="60" r="52" class="ring-bg"/>
+              <circle cx="60" cy="60" r="52" class="ring-llm" id="ringLlm"/>
+            </svg>
+            <div class="ring-num"><b data-count="4.2" data-dec="1" data-suffix="%">0</b><span>of requests</span></div>
+          </div>
+          <p class="card-note">Only when the model is unsure. The other 95.8% never touch the API.</p>
+        </article>
+
+        <article class="card card-server" data-reveal data-spot>
+          <h3 class="card-h">On one always-on GPU server</h3>
+          <p class="card-note top">Cost per 1,000 requests if one client had a whole always-on GPU to itself. Below about 10M requests a month, that GPU costs more than the LLM. That's why we share servers.</p>
+          <p class="card-callout">We run many clients on shared servers, so you pay per request, not for a whole GPU.</p>
+          <div class="vol" id="vol">
+            <div class="vol-row"><span class="vol-n">1M / month</span>
+              <div class="vol-bars"><i class="llm" style="--w:10.6"></i><i class="acc" style="--w:100"></i></div>
+              <span class="vol-r">LLM 9× cheaper</span></div>
+            <div class="vol-row"><span class="vol-n">10M / month</span>
+              <div class="vol-bars"><i class="llm" style="--w:100"></i><i class="acc" style="--w:98"></i></div>
+              <span class="vol-r">about equal</span></div>
+            <div class="vol-row"><span class="vol-n">100M / month</span>
+              <div class="vol-bars"><i class="llm" style="--w:100"></i><i class="acc" style="--w:13.6"></i></div>
+              <span class="vol-r hot">7.4× lower</span></div>
+          </div>
+          <div class="legend-row"><span><i class="sw sw-g"></i>LLM</span><span><i class="sw sw-a"></i>distmo server</span></div>
+        </article>
+      </div>
+
+      <p class="fine" data-reveal>Banking77 is banking questions, not property management tickets. Results on real complaint and ticket datasets (CFPB, Jira) are being added. Your pilot tests it on your own tickets.</p>
+    </div>
+  </section>
+
+  <!-- HOW IT WORKS: pinned, three steps -->
+  <section class="how" id="how" data-scene="how">
+    <div class="how-sticky">
+      <div class="wrap how-grid">
+        <div class="how-left">
+          <p class="kicker">How it works</p>
+          <h2 class="h2">Nothing switches until distmo wins on your own data.</h2>
+          <ol class="steps" id="steps">
+            <li class="step is-on" data-step="0">
+              <span class="step-bar"><i></i></span>
+              <h3>Learn from your history</h3>
+              <p>We train on how your staff already routed requests. One shared base model, plus a tiny layer for each of your clients and their own categories.</p>
+            </li>
+            <li class="step" data-step="1">
+              <span class="step-bar"><i></i></span>
+              <h3>Run in shadow mode</h3>
+              <p>distmo answers next to your LLM on live requests, in your own cloud if you want. You compare them before anything changes for your users.</p>
+            </li>
+            <li class="step" data-step="2">
+              <span class="step-bar"><i></i></span>
+              <h3>Improve every week</h3>
+              <p>Unsure answers go back to your LLM and into a short review queue. Your staff's corrections retrain the model weekly.</p>
+            </li>
+          </ol>
+        </div>
+
+        <div class="stage window" id="stage" data-active="0" aria-hidden="true">
+          <!-- scene 0: tickets flow into a shared base with per-client layers -->
+          <div class="scene scene-0">
+            <div class="flow" id="flow"></div>
+            <div class="core">
+              <div class="core-orb"></div>
+              <span class="core-label">shared base</span>
+              <i class="layer" style="--a:0deg"><span>client A</span></i>
+              <i class="layer" style="--a:120deg"><span>client B</span></i>
+              <i class="layer" style="--a:240deg"><span>client C</span></i>
+            </div>
+          </div>
+          <!-- scene 1: two lanes, same tickets -->
+          <div class="scene scene-1">
+            <div class="lanes" id="lanes">
+              <div class="lane"><span class="lane-name"><i class="sw sw-g"></i>Your LLM, serving users</span><div class="lane-track" id="laneLlm"></div></div>
+              <div class="lane"><span class="lane-name"><i class="sw sw-a"></i>distmo, in shadow</span><div class="lane-track" id="laneModel"></div></div>
+            </div>
+            <p class="lane-note">Same live requests. Your users only ever see the LLM's answer until you switch.</p>
+          </div>
+          <!-- scene 2: accuracy climbs with corrections -->
+          <div class="scene scene-2">
+            <svg class="chart" viewBox="0 0 400 240" id="chart">
+              <line class="ch-grid" x1="40" y1="40" x2="380" y2="40"/>
+              <line class="ch-grid" x1="40" y1="120" x2="380" y2="120"/>
+              <line class="ch-grid" x1="40" y1="200" x2="380" y2="200"/>
+              <text class="ch-ax" x="32" y="44" text-anchor="end">90%</text>
+              <text class="ch-ax" x="32" y="124" text-anchor="end">85%</text>
+              <text class="ch-ax" x="32" y="204" text-anchor="end">80%</text>
+              <line class="ch-llm" x1="40" y1="157.8" x2="380" y2="157.8"/>
+              <text class="ch-lab dim" x="380" y="176" text-anchor="end">LLM 82.6%</text>
+              <path class="ch-line" d="M80 108 L340 56.3"/>
+              <circle class="ch-pt" cx="80" cy="108" r="6"/>
+              <circle class="ch-pt hot" cx="340" cy="56.3" r="7"/>
+              <text class="ch-lab" x="80" y="92" text-anchor="middle">85.8%</text>
+              <text class="ch-lab hot" x="340" y="38" text-anchor="middle">89.0%</text>
+              <text class="ch-ax" x="80" y="226" text-anchor="middle">before review</text>
+              <text class="ch-ax" x="340" y="226" text-anchor="middle">after 500 reviews</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PILOT DATA -->
+  <section class="section pilot" id="pilot">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker" data-reveal>What the pilot needs</p>
+        <h2 class="h2" data-split>One CSV of past requests. Three required columns.</h2>
+        <p class="sub" data-reveal>5,000 or more staff-labelled tickets: we train on your team's decisions alone. Fewer: we add your LLM's answers and send the 500 tickets the model is least sure about to your staff for a quick review.</p>
+      </div>
+
+      <div class="pilot-grid">
+        <div class="window csv" data-reveal>
+          <div class="win-bar"><span class="win-dots"><i></i><i></i><i></i></span><span class="win-title mono">tickets.csv</span></div>
+          <div class="csv-body mono" id="csvBody"></div>
+        </div>
+
+        <div class="cols" data-reveal style="--d:.1s">
+          <table class="cols-table stack">
+            <thead><tr><th>Column</th><th>Needed</th><th>What it holds</th></tr></thead>
+            <tbody id="colsBody"></tbody>
+          </table>
+          <p class="privacy"><i class="lock" aria-hidden="true"></i>Ticket text is never printed or logged during training. It only appears in the review file your staff checks.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section class="section principles" id="measure">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker" data-reveal>How we measure</p>
+        <h2 class="h2" data-split>Numbers you can check, not numbers that look good.</h2>
+      </div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </section>
+
+  <!-- INDUSTRIES -->
+  <section class="industries" aria-label="Who we start with">
+    <p class="kicker wrap">Starting with</p>
+    <div class="mega" data-marquee="1" data-mega></div>
+    <p class="sub wrap">Any software that sorts requests into teams or categories is a fit.</p>
+  </section>
+
+  <!-- FOUNDER -->
+  <section class="founder" aria-labelledby="founderName">
+    <div class="wrap founder-row" data-reveal>
+      <p class="kicker">Who's building this</p>
+      <div>
+        <h2 class="founder-name" id="founderName">Aidan Bliyev, founder.</h2>
+        <p class="founder-line">I'm building distmo in public: the experiments, the numbers and what doesn't work go up as they happen.</p>
+        <p class="founder-links">
+          <a class="ul" href="https://x.com/distmoai">X: @distmoai</a>
+          <a class="ul" href="https://www.linkedin.com/in/aidan-bliyev/">LinkedIn: aidan-bliyev</a>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- CTA -->
+  <section class="section cta" id="cta">
+    <div class="cta-grid-bg" aria-hidden="true"></div>
+    <div class="wrap">
+      <p class="kicker" data-reveal>Free pilot, about a week</p>
+      <h2 class="h-cta" data-split>See it on your own tickets before you decide anything.</h2>
+      <div class="cta-row" data-reveal>
+        <a class="btn btn-white btn-lg" href="mailto:ajdanbliev@gmail.com?subject=distmo%20pilot" data-magnetic>Get a free pilot <span class="arrow">→</span></a>
+        <button class="btn btn-ghost btn-lg" id="copyMail" type="button">Copy email <span class="mono" id="mailText">ajdanbliev@gmail.com</span></button>
+      </div>
+      <div class="cta-cols">
+        <div data-reveal><h3>You send</h3><p>An export of past requests with the team or category your staff chose. A CSV is fine.</p></div>
+        <div data-reveal style="--d:.08s"><h3>You get</h3><p>A report on held-out tickets comparing your current setup, a simple baseline and the small model, on accuracy and cost.</p></div>
+        <div data-reveal style="--d:.16s"><h3>Your data</h3><p>Anonymized, or processed in your own cloud. Used only for the pilot and deleted after.</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <span>distmo · small models for vertical software</span>
+    <span>ajdanbliev@gmail.com</span>
+    <a href="https://x.com/distmoai" class="ul">Building in public on X: @distmoai</a>
+  </div>
+  <div class="foot-word" data-scene="footword" aria-hidden="true"><span>d</span><span>i</span><span>s</span><span>t</span><span>m</span><span>o</span></div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/hero.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
