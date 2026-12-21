@@ -6,6 +6,25 @@
 <title>distmo: small models that do your LLM's job</title>
 <meta name="claude:search" content="Marketing website for distmo, a startup that replaces LLM calls for ticket routing with a small model trained on a team's own routing history. Dark, cinematic landing page with a particle hero that condenses as you scroll, a live ticket-routing demo, animated benchmark results, a short founder section and a free pilot call to action. Startup landing page, SaaS website, AI product site.">
 <meta name="description" content="distmo trains a small model on how your staff already routed tickets. It costs less to run, gets your categories right more often and can run in your own cloud.">
+<link rel="canonical" href="https://distmo-site.vercel.app/">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="distmo">
+<meta property="og:url" content="https://distmo-site.vercel.app/">
+<meta property="og:title" content="distmo: small models that do your LLM's job">
+<meta property="og:description" content="distmo trains a small model on how your staff already routed tickets. Cheaper to run than your LLM, and it can run in your own cloud.">
+<meta property="og:image" content="https://distmo-site.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="distmo: Your LLM's job, done by a small model that learns from your team.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@distmoai">
+<meta name="twitter:title" content="distmo: small models that do your LLM's job">
+<meta name="twitter:description" content="distmo trains a small model on how your staff already routed tickets. Cheaper to run than your LLM, and it can run in your own cloud.">
+<meta name="twitter:image" content="https://distmo-site.vercel.app/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
@@ -49,9 +68,9 @@
         </div>
       </div>
       <div class="hero-foot wrap">
-        <div><b data-count="89.0" data-dec="1" data-suffix="%">0</b><span>accuracy after 500 staff reviews</span></div>
-        <div><b class="dim" data-count="82.6" data-dec="1" data-suffix="%">0</b><span>the LLM it replaced</span></div>
-        <div><b data-count="23" data-suffix="×">0</b><span>lower cost per request</span></div>
+        <div><b data-count="89.0" data-dec="1" data-suffix="%">89.0%</b><span>accuracy after 500 staff reviews</span></div>
+        <div><b class="dim" data-count="82.6" data-dec="1" data-suffix="%">82.6%</b><span>the LLM it replaced</span></div>
+        <div><b data-count="23" data-suffix="×">23×</b><span>lower cost per request</span></div>
         <div class="scroll-hint" aria-hidden="true"><i></i>Scroll to distill</div>
         <p class="hero-note">On Banking77, a public benchmark of banking questions. Our own measurements.</p>
       </div>
@@ -136,17 +155,17 @@
             <div class="race-row">
               <span class="race-name">Claude Haiku, few-shot</span>
               <div class="race-track"><i class="race-bar llm" style="--w:82.64"></i></div>
-              <b data-count="82.6" data-dec="1" data-suffix="%">0</b>
+              <b data-count="82.6" data-dec="1" data-suffix="%">82.6%</b>
             </div>
             <div class="race-row">
               <span class="race-name">distmo, before review</span>
               <div class="race-track"><i class="race-bar mid" style="--w:85.75"></i></div>
-              <b data-count="85.8" data-dec="1" data-suffix="%">0</b>
+              <b data-count="85.8" data-dec="1" data-suffix="%">85.8%</b>
             </div>
             <div class="race-row">
               <span class="race-name">distmo, after 500 reviews</span>
               <div class="race-track"><i class="race-bar acc" style="--w:88.98"></i></div>
-              <b class="hot" data-count="89.0" data-dec="1" data-suffix="%">0</b>
+              <b class="hot" data-count="89.0" data-dec="1" data-suffix="%">89.0%</b>
             </div>
           </div>
           <p class="delta"><span>+6.3 points</span> over the LLM. Mean of 3 runs on the same test tickets.</p>
@@ -154,7 +173,7 @@
 
         <article class="card card-cost" data-reveal data-spot style="--d:.1s">
           <h3 class="card-h">Cost per 1,000 requests</h3>
-          <div class="big"><b data-count="23" data-suffix="×">0</b><span>lower</span></div>
+          <div class="big"><b data-count="23" data-suffix="×">23×</b><span>lower</span></div>
           <div class="coins" id="coins" aria-hidden="true"></div>
           <div class="legend-row">
             <span><i class="sw sw-g"></i>LLM $0.0625</span>
@@ -166,7 +185,7 @@
         <article class="card card-queue" data-reveal data-spot data-scene="queue">
           <div class="queue-head">
             <h3 class="card-h">Review queue</h3>
-            <p class="queue-count"><b id="queueCount">0</b><span> of 500 fixed</span></p>
+            <p class="queue-count"><b id="queueCount">304</b><span> of 500 fixed</span></p>
           </div>
           <div class="queue-grid" id="queueGrid" aria-hidden="true"></div>
           <p class="card-note">The queue picked the 500 tickets the model was least sure about. Staff found 304 with wrong labels. Fixing them took the model from 85.8% to 89.0%.</p>
@@ -179,7 +198,7 @@
               <circle cx="60" cy="60" r="52" class="ring-bg"/>
               <circle cx="60" cy="60" r="52" class="ring-llm" id="ringLlm"/>
             </svg>
-            <div class="ring-num"><b data-count="4.2" data-dec="1" data-suffix="%">0</b><span>of requests</span></div>
+            <div class="ring-num"><b data-count="4.2" data-dec="1" data-suffix="%">4.2%</b><span>of requests</span></div>
           </div>
           <p class="card-note">Only when the model is unsure. The other 95.8% never touch the API.</p>
         </article>

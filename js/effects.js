@@ -35,13 +35,16 @@
   }
 
   /* ---- count up numbers ---- */
+  /* The HTML already holds each final value (for crawlers, link previews and no-JS readers);
+     this only replays it from 0 once the number reaches the screen. */
+  const COUNT_MS = 1600;
+  const formatCount = (el, v) => v.toFixed(parseInt(el.dataset.dec || '0', 10)) + (el.dataset.suffix || '');
+
   function countUp(el) {
     const target = parseFloat(el.dataset.count);
-    const dec = parseInt(el.dataset.dec || '0', 10);
-    const suffix = el.dataset.suffix || '';
-    const fmt = (v) => v.toFixed(dec) + suffix;
+    const fmt = (v) => formatCount(el, v);
     if (reduced()) { el.textContent = fmt(target); return; }
-    const dur = 1600;
+    const dur = COUNT_MS;
     const t0 = performance.now();
     const step = (t) => {
       const k = clamp((t - t0) / dur, 0, 1);
@@ -56,12 +59,16 @@
      so text has finished moving by the time it is on screen. Anything already on
      screen at load is shown at once, with no transition. */
   const REVEAL_LEAD = '0px 0px 25% 0px';
+  const COUNT_MARGIN = '0px 0px -8% 0px';
+  const COUNT_VISIBLE = 0.6; // share of the number that must be on screen; 1 can fail on sub-pixel layouts
 
   function initReveal() {
     document.querySelectorAll('[data-split]').forEach(splitWords);
     const targets = Array.from(document.querySelectorAll('[data-reveal], [data-split], .card, [data-count]'));
     const show = (el) => { el.classList.add('in'); if (el.dataset.count) countUp(el); };
     if (!('IntersectionObserver' in window) || reduced()) { targets.forEach(show); return; }
+    // Numbers wait at 0 until they reach the screen (the HTML keeps the real values).
+    targets.filter((el) => el.dataset.count).forEach((el) => { el.textContent = formatCount(el, 0); });
 
     const vh = window.innerHeight;
     const onScreen = targets.filter((el) => {
@@ -71,14 +78,21 @@
     onScreen.forEach((el) => { el.classList.add('instant'); show(el); });
     requestAnimationFrame(() => requestAnimationFrame(() => onScreen.forEach((el) => el.classList.remove('instant'))));
 
-    const revealObserver = new IntersectionObserver((entries) => {
-      entries.forEach((e) => {
-        if (!e.isIntersecting) return;
-        show(e.target);
-        revealObserver.unobserve(e.target);
-      });
-    }, { threshold: 0, rootMargin: REVEAL_LEAD });
-    targets.filter((el) => !onScreen.includes(el)).forEach((el) => revealObserver.observe(el));
+    const observeOnce = (options) => {
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((e) => {
+          if (!e.isIntersecting) return;
+          show(e.target);
+          observer.unobserve(e.target);
+        });
+      }, options);
+      return observer;
+    };
+    // Fades start early; count-ups wait until the number is actually on screen.
+    const revealObserver = observeOnce({ threshold: 0, rootMargin: REVEAL_LEAD });
+    const countObserver = observeOnce({ threshold: COUNT_VISIBLE, rootMargin: COUNT_MARGIN });
+    targets.filter((el) => !onScreen.includes(el))
+      .forEach((el) => (el.dataset.count ? countObserver : revealObserver).observe(el));
   }
 
   /* ---- magnetic buttons ---- */

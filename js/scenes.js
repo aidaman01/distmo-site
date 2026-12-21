@@ -34,6 +34,9 @@
     const grid = $('queueGrid');
     if (!grid) return null;
     grid.innerHTML = '<i></i>'.repeat(QUEUE_SIZE);
+    // The HTML holds the final count for crawlers and no-JS readers; the scroll scene counts up from 0.
+    const count = $('queueCount');
+    if (count) count.textContent = '0';
     return { cells: Array.from(grid.children), fixed: seededPick(QUEUE_SIZE, QUEUE_FIXED, 77), shown: 0 };
   }
 
