@@ -18,13 +18,6 @@
     return span <= 0 ? (r.top <= 0 ? 1 : 0) : clamp(-r.top / span, 0, 1);
   }
 
-  /** Progress (0..1) of an element from entering the bottom to leaving the top. */
-  function passProgress(el) {
-    const r = el.getBoundingClientRect();
-    const vh = window.innerHeight;
-    return clamp((vh - r.top) / (vh + r.height), 0, 1);
-  }
-
   /* ---- split headings into masked words ---- */
   function splitWords(el) {
     const words = el.textContent.trim().split(/\s+/);
@@ -185,7 +178,7 @@
   }
 
   window.FX = Object.freeze({
-    reduced, clamp, lerp, esc, pinProgress, passProgress,
+    reduced, clamp, lerp, esc, pinProgress,
     initReveal, initMagnetic, initSpotlight, initChrome, initMarquees
   });
 })();

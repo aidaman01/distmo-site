@@ -2,9 +2,12 @@
    pinned "how it works" steps and the footer wordmark. Exposed as window.Scenes. */
 (function () {
   'use strict';
-  const { clamp, esc, reduced, pinProgress, passProgress } = window.FX;
+  const { clamp, esc, reduced, pinProgress } = window.FX;
   const QUEUE_SIZE = 500;
   const QUEUE_FIXED = 304;
+  /* Where the card's top edge is, as a share of screen height, when the queue starts and ends. */
+  const QUEUE_START = 0.95;
+  const QUEUE_END = 0.42;
   const STEP_COUNT = 3;
   const $ = (id) => document.getElementById(id);
 
@@ -96,7 +99,8 @@
 
   function updateQueue(q, card) {
     if (!q || !card) return;
-    const p = clamp((passProgress(card) - 0.2) / 0.45, 0, 1);
+    const top = card.getBoundingClientRect().top / window.innerHeight;
+    const p = clamp((QUEUE_START - top) / (QUEUE_START - QUEUE_END), 0, 1);
     const target = Math.round(p * QUEUE_SIZE);
     if (target === q.shown) return;
     const [from, to] = target > q.shown ? [q.shown, target] : [target, q.shown];
