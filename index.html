@@ -89,7 +89,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker" data-reveal>Routing demo</p>
-        <h2 class="h2" data-split>Every ticket lands on the right team, with the past tickets that prove it.</h2>
+        <h2 class="h2" data-split>Each ticket goes to a team, with similar past tickets to show why.</h2>
         <p class="sub" data-reveal>The model answers when it's confident. Unsure tickets go to your LLM, as today.</p>
       </div>
 
@@ -223,7 +223,83 @@
         </article>
       </div>
 
-      <p class="fine" data-reveal>Banking77 is banking questions, not property management tickets. Results on real complaint and ticket datasets (CFPB, Jira) are being added. Your pilot tests it on your own tickets.</p>
+      <p class="fine" data-reveal>Banking77 is banking questions, not property management tickets. Your pilot tests it on your own tickets.</p>
+    </div>
+  </section>
+
+  <!-- REAL TICKETS: public datasets, compared with a TF-IDF baseline -->
+  <section class="section real" id="real">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" data-split>On real tickets</h2>
+        <p class="sub" data-reveal>Public datasets, human labels, our own measurements, mean of 3 runs. Not customer data.</p>
+        <p class="sub" data-reveal>Macro F1 is an average that counts every category equally, including rare ones.</p>
+        <div class="legend-row" data-reveal>
+          <span><i class="sw sw-a"></i>distmo</span>
+          <span><i class="sw sw-h"></i>Classic baseline (TF-IDF)</span>
+        </div>
+      </div>
+
+      <div class="real-grid">
+        <article class="card real-card" data-reveal data-spot>
+          <header>
+            <h3>CFPB consumer complaints</h3>
+            <p>11 products</p>
+          </header>
+          <div class="real-part">
+            <div class="cmp">
+              <h4>Macro F1</h4>
+              <span>distmo</span><div class="cmp-track"><i class="cmp-bar acc" style="--w:66.1"></i></div><b class="hot" data-count="66.1" data-dec="1">66.1</b>
+              <span>TF-IDF</span><div class="cmp-track"><i class="cmp-bar base" style="--w:50.3"></i></div><b data-count="50.3" data-dec="1">50.3</b>
+            </div>
+            <div class="cmp">
+              <h4>Accuracy</h4>
+              <span>distmo</span><div class="cmp-track"><i class="cmp-bar acc" style="--w:84.6"></i></div><b class="hot" data-count="84.6" data-dec="1" data-suffix="%">84.6%</b>
+              <span>TF-IDF</span><div class="cmp-track"><i class="cmp-bar base" style="--w:82.4"></i></div><b data-count="82.4" data-dec="1" data-suffix="%">82.4%</b>
+            </div>
+            <p class="card-note">Most of the gain is on less common categories.</p>
+          </div>
+          <div class="real-part">
+            <p class="real-split">Trained on older complaints, tested on newer ones</p>
+            <div class="cmp">
+              <h4>Macro F1</h4>
+              <span>distmo</span><div class="cmp-track"><i class="cmp-bar acc" style="--w:61.5"></i></div><b class="hot" data-count="61.5" data-dec="1">61.5</b>
+              <span>TF-IDF</span><div class="cmp-track"><i class="cmp-bar base" style="--w:47.2"></i></div><b data-count="47.2" data-dec="1">47.2</b>
+            </div>
+          </div>
+        </article>
+
+        <article class="card real-card" data-reveal data-spot style="--d:.1s">
+          <header>
+            <h3>Jira issues (Apache Flex)</h3>
+            <p>190 components</p>
+          </header>
+          <div class="real-part">
+            <div class="cmp">
+              <h4>Accuracy</h4>
+              <span>distmo</span><div class="cmp-track"><i class="cmp-bar acc" style="--w:63.8"></i></div><b class="hot" data-count="63.8" data-dec="1" data-suffix="%">63.8%</b>
+              <span>TF-IDF</span><div class="cmp-track"><i class="cmp-bar base" style="--w:52.8"></i></div><b data-count="52.8" data-dec="1" data-suffix="%">52.8%</b>
+            </div>
+            <div class="cmp">
+              <h4>Macro F1</h4>
+              <span>distmo</span><div class="cmp-track"><i class="cmp-bar acc" style="--w:59.0"></i></div><b class="hot" data-count="59.0" data-dec="1">59.0</b>
+              <span>TF-IDF</span><div class="cmp-track"><i class="cmp-bar base" style="--w:41.7"></i></div><b data-count="41.7" data-dec="1">41.7</b>
+            </div>
+          </div>
+          <div class="real-part">
+            <p class="real-split">Trained on older issues, tested on newer ones</p>
+            <div class="cmp">
+              <h4>Accuracy</h4>
+              <span>distmo</span><div class="cmp-track"><i class="cmp-bar acc" style="--w:20.7"></i></div><b class="hot" data-count="20.7" data-dec="1" data-suffix="%">20.7%</b>
+              <span>TF-IDF</span><div class="cmp-track"><i class="cmp-bar base" style="--w:16.8"></i></div><b data-count="16.8" data-dec="1" data-suffix="%">16.8%</b>
+            </div>
+            <p class="card-note">43.6% of the newer issues had a component never seen in training. When categories change, the model has to be retrained.</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="real-note" data-reveal>We haven't compared against an LLM on these datasets yet.</p>
+      <p class="fine" data-reveal>Jira data: a filtered part of <a href="https://zenodo.org/records/15719919">The Public Jira Dataset</a> by Montgomery et al., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
     </div>
   </section>
 
@@ -251,6 +327,7 @@
               <p>Unsure answers go back to your LLM and into a short review queue. Your staff's corrections can retrain the model weekly.</p>
             </li>
           </ol>
+          <p class="early-note">distmo is early. Similar-ticket explanations, shadow mode and running in your cloud are being built for the first pilots.</p>
         </div>
 
         <div class="stage window" id="stage" data-active="0" aria-hidden="true">
