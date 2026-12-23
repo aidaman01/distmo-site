@@ -68,11 +68,11 @@
         </div>
       </div>
       <div class="hero-foot wrap">
-        <div><b data-count="89.0" data-dec="1" data-suffix="%">89.0%</b><span>accuracy after a simulated 500-ticket review</span></div>
-        <div><b class="dim" data-count="82.6" data-dec="1" data-suffix="%">82.6%</b><span>the LLM (Claude&nbsp;Haiku)</span></div>
-        <div><b data-count="23" data-suffix="×">23×</b><span>lower cost per request</span></div>
+        <div><b data-count="63.5" data-dec="1" data-suffix="%">63.5%</b><span>distmo, on 5,827 real software tickets</span></div>
+        <div><b class="dim" data-count="55.7" data-dec="1" data-suffix="%">55.7%</b><span>the LLM (Claude&nbsp;Haiku)</span></div>
+        <div><b data-count="190">190</b><span>team-specific categories</span></div>
         <div class="scroll-hint" aria-hidden="true"><i></i>Scroll to distill</div>
-        <p class="hero-note">Public benchmark (Banking77), our own measurements. 23× on a fully used GPU.</p>
+        <p class="hero-note">Accuracy, our own measurements. Public data (Apache Flex issues), not customer data.</p>
       </div>
     </div>
   </section>
@@ -90,7 +90,7 @@
       <div class="sec-head">
         <p class="kicker" data-reveal>Routing demo</p>
         <h2 class="h2" data-split>Each ticket goes to a team, with similar past tickets to show why.</h2>
-        <p class="sub" data-reveal>The model answers when it's confident. Unsure tickets go to your LLM, as today.</p>
+        <p class="sub" data-reveal>The model answers when it's confident. Unsure tickets go to your LLM, as today. The similar-ticket view is not built yet; this is a preview.</p>
       </div>
 
       <div class="demo-grid" data-reveal>
@@ -114,7 +114,7 @@
         </div>
 
         <div class="window why" id="whyPanel">
-          <div class="win-bar"><span class="win-title">Why this team</span></div>
+          <div class="win-bar"><span class="win-title">Why this team</span><span class="soon">Not built yet</span></div>
           <div class="why-body">
             <p class="why-tag"><i class="sw sw-a"></i><span id="whyTag">Maintenance</span></p>
             <p class="why-q" id="whyQ">“Water leaking through the ceiling in 3C”</p>
@@ -126,7 +126,7 @@
               <div class="ref" id="whyA"></div>
               <div class="ref" id="whyB"></div>
             </div>
-            <p class="why-note">Closest past tickets your staff routed. Every answer can be checked against them.</p>
+            <p class="why-note">It will show the closest past tickets your staff routed, so you can check each answer.</p>
           </div>
         </div>
       </div>
@@ -141,12 +141,141 @@
     </div>
   </section>
 
-  <!-- RESULTS -->
+  <!-- RESULTS: main result, second result, time test. Banking77 follows as an earlier test. -->
   <section class="section results" id="results">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker" data-reveal>Our measurements on a public benchmark</p>
-        <h2 class="h2" data-split>After a simulated review of 500 tickets, the small model beat the LLM by 6 points.</h2>
+        <p class="kicker" data-reveal>Our own measurements on public data</p>
+        <h2 class="h2" data-split>On 5,827 real software tickets, our small model beat the LLM by almost 8 points.</h2>
+        <p class="sub" data-reveal>190 team-specific categories. Neither the model nor its settings had seen these tickets.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card card-acc" data-reveal data-spot>
+          <div class="score">
+            <h3 class="card-h">Accuracy</h3>
+            <div class="race">
+              <div class="race-row">
+                <span class="race-name">distmo</span>
+                <div class="race-track"><i class="race-bar acc" style="--w:63.5"></i></div>
+                <b class="hot" data-count="63.5" data-dec="1" data-suffix="%">63.5%</b>
+              </div>
+              <div class="race-row">
+                <span class="race-name">Claude Haiku 5.5, with one example per category</span>
+                <div class="race-track"><i class="race-bar llm" style="--w:55.7"></i></div>
+                <b data-count="55.7" data-dec="1" data-suffix="%">55.7%</b>
+              </div>
+              <div class="race-row">
+                <span class="race-name">Word-count baseline (TF-IDF)</span>
+                <div class="race-track"><i class="race-bar base" style="--w:52.8"></i></div>
+                <b data-count="52.8" data-dec="1" data-suffix="%">52.8%</b>
+              </div>
+            </div>
+          </div>
+          <div class="score">
+            <h3 class="card-h">Macro F1 <span>every category counts equally</span></h3>
+            <div class="race">
+              <div class="race-row">
+                <span class="race-name">distmo</span>
+                <div class="race-track"><i class="race-bar acc" style="--w:58.3"></i></div>
+                <b class="hot" data-count="58.3" data-dec="1">58.3</b>
+              </div>
+              <div class="race-row">
+                <span class="race-name">Claude Haiku</span>
+                <div class="race-track"><i class="race-bar llm" style="--w:54.8"></i></div>
+                <b data-count="54.8" data-dec="1">54.8</b>
+              </div>
+              <div class="race-row">
+                <span class="race-name">Word-count baseline (TF-IDF)</span>
+                <div class="race-track"><i class="race-bar base" style="--w:42.9"></i></div>
+                <b data-count="42.9" data-dec="1">42.9</b>
+              </div>
+            </div>
+          </div>
+          <p class="card-note">Public data (Apache Flex issues), not customer data. Mean of 3 training runs; one LLM run.</p>
+        </article>
+
+        <article class="card card-cost" data-reveal data-spot style="--d:.1s">
+          <h3 class="card-h">Times cheaper than Claude Haiku, per request</h3>
+          <dl class="cost-list">
+            <div><dt>Fully used GPU</dt><dd data-count="564" data-suffix="×">564×</dd></div>
+            <div><dt>Own always-on server, 1M requests a month</dt><dd data-count="1.2" data-dec="1" data-suffix="×">1.2×</dd></div>
+            <div><dt>Own always-on server, 10M requests a month</dt><dd data-count="11.9" data-dec="1" data-suffix="×">11.9×</dd></div>
+          </dl>
+          <p class="card-note">On its own always-on server, 10× cheaper starts at about 8.4M requests a month.</p>
+          <p class="card-callout">Small clients share a server. Shared serving is being built.</p>
+        </article>
+      </div>
+
+      <div class="sec-head second">
+        <h2 class="h2" data-split>When categories are few and obvious, the LLM helps.</h2>
+        <p class="sub" data-reveal>On 5,943 new consumer complaints with 11 categories, our model alone scored 7 points below Claude Haiku on macro F1 (64.0 vs 71.1). Sending it only the 16% we were least sure about closed the gap: macro F1 70.6 vs 71.1, a statistical tie, and accuracy 85.6% vs 84.1%.</p>
+      </div>
+
+      <div class="bento">
+        <article class="card card-wide" data-reveal data-spot>
+          <div class="score-pair">
+            <div class="score">
+              <h3 class="card-h">Macro F1 <span>every category counts equally</span></h3>
+            <div class="race">
+              <div class="race-row">
+                <span class="race-name">distmo alone</span>
+                <div class="race-track"><i class="race-bar acc" style="--w:64.0"></i></div>
+                <b class="hot" data-count="64.0" data-dec="1">64.0</b>
+              </div>
+              <div class="race-row">
+                <span class="race-name">Claude Haiku</span>
+                <div class="race-track"><i class="race-bar llm" style="--w:71.1"></i></div>
+                <b data-count="71.1" data-dec="1">71.1</b>
+              </div>
+              <div class="race-row">
+                <span class="race-name">distmo, with the least sure 16% sent to Claude Haiku</span>
+                <div class="race-track"><i class="race-bar mix" style="--w:70.6"></i></div>
+                <b class="hot" data-count="70.6" data-dec="1">70.6</b>
+              </div>
+            </div>
+            </div>
+            <div class="score">
+              <h3 class="card-h">Accuracy</h3>
+            <div class="race">
+              <div class="race-row">
+                <span class="race-name">Claude Haiku</span>
+                <div class="race-track"><i class="race-bar llm" style="--w:84.1"></i></div>
+                <b data-count="84.1" data-dec="1" data-suffix="%">84.1%</b>
+              </div>
+              <div class="race-row">
+                <span class="race-name">distmo, with the least sure 16% sent to Claude Haiku</span>
+                <div class="race-track"><i class="race-bar mix" style="--w:85.6"></i></div>
+                <b class="hot" data-count="85.6" data-dec="1" data-suffix="%">85.6%</b>
+              </div>
+            </div>
+            </div>
+          </div>
+          <div class="stat-line">
+            <b data-count="5.3" data-dec="1" data-suffix="×">5.3×</b>
+            <p>cheaper than Claude Haiku on a fully used GPU, with the 16% sent to it included.</p>
+          </div>
+        </article>
+
+        <article class="card card-wide" data-reveal data-spot>
+          <h3 class="card-h">When categories change over time</h3>
+          <div class="stat-line first">
+            <b data-count="20.7" data-dec="1" data-suffix="%">20.7%</b>
+            <p>On newer Jira issues accuracy fell to 20.7%, because 43.6% of them had a category that did not exist in training. Models need retraining as categories change.</p>
+          </div>
+        </article>
+      </div>
+
+      <p class="fine" data-reveal>Software tickets: Apache Flex issues from <a href="https://zenodo.org/records/15719919">The Public Jira Dataset</a>, Montgomery et al., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We filtered the data. Consumer complaints: the Consumer Financial Protection Bureau (CFPB) complaint database. Public data, not customer data.</p>
+    </div>
+  </section>
+
+  <!-- EARLIER TEST: Banking77 -->
+  <section class="section earlier" id="earlier">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker" data-reveal>An earlier test, on the public Banking77 benchmark</p>
+        <h2 class="h2 h2-sm" data-split>After a simulated review of 500 tickets, the small model beat the LLM by 6 points.</h2>
       </div>
 
       <div class="bento">
@@ -206,8 +335,8 @@
 
         <article class="card card-server" data-reveal data-spot>
           <h3 class="card-h">On one always-on GPU server</h3>
-          <p class="card-note top">Cost per 1,000 requests if one client had a whole always-on GPU to itself. Below about 10M requests a month, that GPU costs more than the LLM. That's why we share servers.</p>
-          <p class="card-callout">We run many clients on shared servers, so you pay per request, not for a whole GPU.</p>
+          <p class="card-note top">Cost per 1,000 requests if one client had a whole always-on GPU to itself. Below about 10M requests a month, that GPU costs more than the LLM. That's why small clients will share servers.</p>
+          <p class="card-callout">With shared serving, you will pay per request, not for a whole GPU. <span class="soon">Not built yet</span></p>
           <div class="vol" id="vol">
             <div class="vol-row"><span class="vol-n">1M / month</span>
               <div class="vol-bars"><i class="llm" style="--w:10.6"></i><i class="acc" style="--w:100"></i></div>
@@ -227,82 +356,6 @@
     </div>
   </section>
 
-  <!-- REAL TICKETS: public datasets, compared with a TF-IDF baseline -->
-  <section class="section real" id="real">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 class="h2" data-split>On real tickets</h2>
-        <p class="sub" data-reveal>Public datasets, human labels, our own measurements, mean of 3 runs. Not customer data.</p>
-        <p class="sub" data-reveal>Macro F1 is an average that counts every category equally, including rare ones.</p>
-        <div class="legend-row" data-reveal>
-          <span><i class="sw sw-a"></i>distmo</span>
-          <span><i class="sw sw-h"></i>Classic baseline (TF-IDF)</span>
-        </div>
-      </div>
-
-      <div class="real-grid">
-        <article class="card real-card" data-reveal data-spot>
-          <header>
-            <h3>CFPB consumer complaints</h3>
-            <p>11 products</p>
-          </header>
-          <div class="real-part">
-            <div class="cmp">
-              <h4>Macro F1</h4>
-              <span>distmo</span><div class="cmp-track"><i class="cmp-bar acc" style="--w:66.1"></i></div><b class="hot" data-count="66.1" data-dec="1">66.1</b>
-              <span>TF-IDF</span><div class="cmp-track"><i class="cmp-bar base" style="--w:50.3"></i></div><b data-count="50.3" data-dec="1">50.3</b>
-            </div>
-            <div class="cmp">
-              <h4>Accuracy</h4>
-              <span>distmo</span><div class="cmp-track"><i class="cmp-bar acc" style="--w:84.6"></i></div><b class="hot" data-count="84.6" data-dec="1" data-suffix="%">84.6%</b>
-              <span>TF-IDF</span><div class="cmp-track"><i class="cmp-bar base" style="--w:82.4"></i></div><b data-count="82.4" data-dec="1" data-suffix="%">82.4%</b>
-            </div>
-            <p class="card-note">Most of the gain is on less common categories.</p>
-          </div>
-          <div class="real-part">
-            <p class="real-split">Trained on older complaints, tested on newer ones</p>
-            <div class="cmp">
-              <h4>Macro F1</h4>
-              <span>distmo</span><div class="cmp-track"><i class="cmp-bar acc" style="--w:61.5"></i></div><b class="hot" data-count="61.5" data-dec="1">61.5</b>
-              <span>TF-IDF</span><div class="cmp-track"><i class="cmp-bar base" style="--w:47.2"></i></div><b data-count="47.2" data-dec="1">47.2</b>
-            </div>
-          </div>
-        </article>
-
-        <article class="card real-card" data-reveal data-spot style="--d:.1s">
-          <header>
-            <h3>Jira issues (Apache Flex)</h3>
-            <p>190 components</p>
-          </header>
-          <div class="real-part">
-            <div class="cmp">
-              <h4>Accuracy</h4>
-              <span>distmo</span><div class="cmp-track"><i class="cmp-bar acc" style="--w:63.8"></i></div><b class="hot" data-count="63.8" data-dec="1" data-suffix="%">63.8%</b>
-              <span>TF-IDF</span><div class="cmp-track"><i class="cmp-bar base" style="--w:52.8"></i></div><b data-count="52.8" data-dec="1" data-suffix="%">52.8%</b>
-            </div>
-            <div class="cmp">
-              <h4>Macro F1</h4>
-              <span>distmo</span><div class="cmp-track"><i class="cmp-bar acc" style="--w:59.0"></i></div><b class="hot" data-count="59.0" data-dec="1">59.0</b>
-              <span>TF-IDF</span><div class="cmp-track"><i class="cmp-bar base" style="--w:41.7"></i></div><b data-count="41.7" data-dec="1">41.7</b>
-            </div>
-          </div>
-          <div class="real-part">
-            <p class="real-split">Trained on older issues, tested on newer ones</p>
-            <div class="cmp">
-              <h4>Accuracy</h4>
-              <span>distmo</span><div class="cmp-track"><i class="cmp-bar acc" style="--w:20.7"></i></div><b class="hot" data-count="20.7" data-dec="1" data-suffix="%">20.7%</b>
-              <span>TF-IDF</span><div class="cmp-track"><i class="cmp-bar base" style="--w:16.8"></i></div><b data-count="16.8" data-dec="1" data-suffix="%">16.8%</b>
-            </div>
-            <p class="card-note">43.6% of the newer issues had a component never seen in training. When categories change, the model has to be retrained.</p>
-          </div>
-        </article>
-      </div>
-
-      <p class="real-note" data-reveal>We haven't compared against an LLM on these datasets yet.</p>
-      <p class="fine" data-reveal>Jira data: a filtered part of <a href="https://zenodo.org/records/15719919">The Public Jira Dataset</a> by Montgomery et al., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</p>
-    </div>
-  </section>
-
   <!-- HOW IT WORKS: pinned, three steps -->
   <section class="how" id="how" data-scene="how">
     <div class="how-sticky">
@@ -318,7 +371,7 @@
             </li>
             <li class="step" data-step="1">
               <span class="step-bar"><i></i></span>
-              <h3>Run in shadow mode</h3>
+              <h3>Run in shadow mode <span class="soon">Not built yet</span></h3>
               <p>distmo answers next to your LLM on live requests, in your own cloud if you want. You compare them before anything changes for your users.</p>
             </li>
             <li class="step" data-step="2">
@@ -327,7 +380,7 @@
               <p>Unsure answers go back to your LLM and into a short review queue. Your staff's corrections can retrain the model weekly.</p>
             </li>
           </ol>
-          <p class="early-note">distmo is early. Similar-ticket explanations, shadow mode and running in your cloud are being built for the first pilots.</p>
+          <p class="early-note">distmo is early. Not built yet, in progress for the first pilots: similar-ticket explanations, shadow mode, API, shared serving, personal-data removal, running in your cloud.</p>
         </div>
 
         <div class="stage window" id="stage" data-active="0" aria-hidden="true">
@@ -346,13 +399,14 @@
           <div class="scene scene-1">
             <div class="lanes" id="lanes">
               <div class="lane"><span class="lane-name"><i class="sw sw-g"></i>Your LLM, serving users</span><div class="lane-track" id="laneLlm"></div></div>
-              <div class="lane"><span class="lane-name"><i class="sw sw-a"></i>distmo, in shadow</span><div class="lane-track" id="laneModel"></div></div>
+              <div class="lane"><span class="lane-name"><i class="sw sw-a"></i>distmo, in shadow (not built yet)</span><div class="lane-track" id="laneModel"></div></div>
             </div>
             <p class="lane-note">Same live requests. Your users only ever see the LLM's answer until you switch.</p>
           </div>
           <!-- scene 2: accuracy climbs with corrections -->
           <div class="scene scene-2">
             <svg class="chart" viewBox="0 0 400 240" id="chart">
+              <text class="ch-ax" x="40" y="20">Banking77, earlier test</text>
               <line class="ch-grid" x1="40" y1="40" x2="380" y2="40"/>
               <line class="ch-grid" x1="40" y1="120" x2="380" y2="120"/>
               <line class="ch-grid" x1="40" y1="200" x2="380" y2="200"/>
@@ -447,7 +501,7 @@
       <div class="cta-cols">
         <div data-reveal><h3>You send</h3><p>An export of past requests with the team or category your staff chose. A CSV is fine.</p></div>
         <div data-reveal style="--d:.08s"><h3>You get</h3><p>A report on held-out tickets comparing your current setup, a simple baseline and the small model, on accuracy and cost.</p></div>
-        <div data-reveal style="--d:.16s"><h3>Your data</h3><p>Anonymized, or processed in your own cloud. Used only for the pilot and deleted after.</p></div>
+        <div data-reveal style="--d:.16s"><h3>Your data</h3><p>Anonymized before you send it (our own personal-data removal is not built yet), or processed in your own cloud. Used only for the pilot and deleted after.</p></div>
       </div>
     </div>
   </section>
