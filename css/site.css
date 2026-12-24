@@ -391,8 +391,8 @@ h1, h2, h3, p { margin: 0; }
 .cols-table th { text-align: left; font-weight: 500; color: var(--mute); font-size: 13px; padding: 0 12px 12px 0; border-bottom: 1px solid var(--line); }
 .cols-table td { padding: 14px 12px 14px 0; border-bottom: 1px solid var(--line); color: var(--soft); vertical-align: top; transition: color .25s; }
 .cols-table td:first-child { font-family: var(--mono); color: var(--ink); white-space: nowrap; }
-.cols-table tbody tr:hover td { color: var(--ink); }
-.cols-table tbody tr:hover td:first-child { color: var(--accent); }
+.cols-table tbody tr:is(:hover, .lit) td { color: var(--ink); }
+.cols-table tbody tr:is(:hover, .lit) td:first-child { color: var(--accent); }
 .need { display: inline-block; font-size: 12px; padding: 2px 9px; border-radius: var(--r-pill); border: 1px solid var(--line2); color: var(--mute); }
 .need.req { color: var(--ink); border-color: rgba(255, 255, 255, .4); }
 .privacy { display: flex; gap: 12px; align-items: flex-start; margin-top: 24px; color: var(--mute); font-size: 14px; }

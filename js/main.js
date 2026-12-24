@@ -1,10 +1,12 @@
 /* Renders the static content blocks and boots every module in order. */
 (function () {
   'use strict';
-  const { esc } = window.FX;
+  const { esc, reduced } = window.FX;
   const D = window.DISTMO;
   const $ = (id) => document.getElementById(id);
   const CSV_COLS = ['text', 'label', 'label_source', 'client_id', 'llm_label'];
+  const TOUR_STEP_MS = 1000;             // how long each CSV column stays lit
+  const TOUR_DELAY_MS = 1200;            // let the first lines type in before the tour starts
 
   function renderTiles() {
     const el = $('tiles');
@@ -38,24 +40,58 @@
       `<span class="csv-line" style="--i:${D.csvRows.length + 1}"><i class="caret"></i></span>`;
 
     const table = $('colsBody');
-    if (!table) return;
-    const highlight = (name, on) => body.querySelectorAll(`[data-col="${name}"]`).forEach((s) => s.classList.toggle('hi', on));
+    const tour = table ? columnTour(body, table) : null;
+    if (!('IntersectionObserver' in window)) { body.classList.add('in'); return; }
+    new IntersectionObserver((entries) => {
+      const visible = entries[entries.length - 1].isIntersecting;
+      if (visible) body.classList.add('in');
+      if (tour) tour.setVisible(visible);
+    }, { threshold: 0.4 }).observe(body);
+  }
+
+  /* Lights up one CSV column and its table row after another while the file is on screen.
+     Pointing at a row takes over; leaving the table hands back. With reduced motion only pointing works. */
+  function columnTour(body, table) {
+    let current = -1, timer = 0, visible = false, pointing = false, touched = false;
+
+    const light = (name) => {
+      body.querySelectorAll('[data-col]').forEach((s) => s.classList.toggle('hi', s.dataset.col === name));
+      table.querySelectorAll('tr').forEach((tr) => tr.classList.toggle('lit', tr.dataset.col === name));
+    };
+    /* On phones the file is wider than the screen: slide it so the lit column is in view. */
+    const reveal = (name) => {
+      if (touched || body.scrollWidth <= body.clientWidth) return;
+      const head = body.querySelector(`[data-col="${name}"]`).getBoundingClientRect();
+      const pad = parseFloat(getComputedStyle(body).paddingLeft);
+      body.scrollTo({ left: body.scrollLeft + head.left - body.getBoundingClientRect().left - pad, behavior: 'smooth' });
+    };
+    const next = () => {
+      current = (current + 1) % CSV_COLS.length;
+      light(CSV_COLS[current]);
+      reveal(CSV_COLS[current]);
+      timer = setTimeout(next, TOUR_STEP_MS);
+    };
+    const update = (delay) => {
+      clearTimeout(timer);
+      if (visible && !pointing && !reduced()) timer = setTimeout(next, delay);
+    };
+
     table.addEventListener('pointerover', (e) => {
       const tr = e.target.closest('tr[data-col]');
-      if (tr) highlight(tr.dataset.col, true);
+      if (!tr) return;
+      pointing = true;
+      current = CSV_COLS.indexOf(tr.dataset.col);   // carry on from here afterwards
+      light(tr.dataset.col);
+      update(0);
     });
-    table.addEventListener('pointerout', (e) => {
-      const tr = e.target.closest('tr[data-col]');
-      if (tr && !tr.contains(e.relatedTarget)) highlight(tr.dataset.col, false);
+    table.addEventListener('pointerleave', () => {
+      pointing = false;
+      if (reduced()) light(null);
+      update(TOUR_STEP_MS);
     });
+    body.addEventListener('pointerdown', () => { touched = true; }, { passive: true });
 
-    if (!('IntersectionObserver' in window)) { body.classList.add('in'); return; }
-    const csvObserver = new IntersectionObserver((entries) => {
-      if (!entries[0].isIntersecting) return;
-      body.classList.add('in');
-      csvObserver.disconnect();
-    }, { threshold: 0.4 });
-    csvObserver.observe(body);
+    return { setVisible: (on) => { visible = on; update(current < 0 ? TOUR_DELAY_MS : TOUR_STEP_MS); } };
   }
 
   function renderMega() {
