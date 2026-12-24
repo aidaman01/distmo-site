@@ -99,6 +99,7 @@
     if (canvas) window.Hero.init(canvas);
     window.Demo.init();
     window.Scenes.init();
+    window.Tickets.init();
 
     window.FX.initReveal();
     document.documentElement.classList.add('booted');

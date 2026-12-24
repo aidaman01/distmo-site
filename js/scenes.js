@@ -43,14 +43,6 @@
     return { cells: Array.from(grid.children), fixed: seededPick(QUEUE_SIZE, QUEUE_FIXED, 77), shown: 0 };
   }
 
-  function buildCoins() {
-    const el = $('coins');
-    if (!el) return;
-    const llm = Array.from({ length: 23 }, (_, i) => `<i class="coin" style="--i:${i}"></i>`).join('');
-    el.innerHTML = `<div class="coin-row"><em>LLM</em>${llm}</div>` +
-      `<div class="coin-row"><em>distmo</em><i class="coin a" style="--i:24"></i></div>`;
-  }
-
   function buildFlow() {
     const flow = $('flow');
     const stage = $('stage');
@@ -129,7 +121,6 @@
   }
 
   function init() {
-    buildCoins();
     buildFlow();
     buildLanes();
     const words = buildStatement();

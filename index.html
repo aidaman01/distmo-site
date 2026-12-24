@@ -29,6 +29,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/results.css">
 <script>
   /* Reveal start states only apply with JS; if the scripts never boot, show everything. */
   document.documentElement.classList.add('js');
@@ -141,132 +142,136 @@
     </div>
   </section>
 
-  <!-- RESULTS: main result, second result, time test. Banking77 follows as an earlier test. -->
-  <section class="section results" id="results">
+  <!-- RESULTS: 5,827 dots, one per test ticket, tell the results as you scroll (js/tickets.js) -->
+  <section class="show" id="results" aria-label="Results">
+    <i class="show-ruler" id="showRuler" aria-hidden="true"></i>
+    <div class="show-stage" id="showStage">
+      <canvas id="showCanvas" aria-hidden="true"></canvas>
+
+      <div class="act act-cloud">
+        <div class="wrap act-copy"><div class="act-text">
+          <p class="kicker">Our own measurements on public data</p>
+          <h2 class="show-xl">5,827 real software tickets.</h2>
+          <p class="sub">Every dot is one of them. Our small model and Claude Haiku sorted them all into 190 team-specific categories. Neither our model nor its settings had seen these tickets.</p>
+        </div></div>
+      </div>
+
+      <div class="act">
+        <div class="wrap act-split">
+          <div class="act-copy">
+            <h3 class="show-lg">Our small model beat the LLM by almost 8 points.</h3>
+            <p class="sub">Same tickets, same test. The lit dots are the share each model got right.</p>
+            <p class="fine">Public data (Apache Flex issues), not customer data. Mean of 3 training runs; one LLM run.</p>
+          </div>
+          <div class="act-visual towers">
+            <p class="tower-head"><b class="hot" id="numOurs">63.5%</b><span>distmo</span></p>
+            <p class="tower-head"><b id="numLlm">55.7%</b><span>Claude Haiku 5.5, with one example per category</span></p>
+            <div class="tower-slot" id="slotOurs"></div>
+            <div class="tower-slot" id="slotLlm"><span class="gap-box">almost 8 points</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="act act-cost">
+        <div class="wrap act-split">
+          <div class="act-copy">
+            <h3 class="show-lead">For the price of one Claude Haiku request, distmo answers</h3>
+            <b class="show-num" id="numCost">564</b>
+            <p class="cost-note" id="costNote">when the GPU is fully used.</p>
+            <div class="cost-steps" role="group" aria-label="Requests a month">
+              <button type="button" data-x="1.2" data-note="at 1M requests a month, on its own always-on server." aria-pressed="false">1M a month</button>
+              <button type="button" data-x="11.9" data-note="at 10M requests a month, on its own always-on server." aria-pressed="false">10M a month</button>
+              <button type="button" data-x="564" data-note="when the GPU is fully used." aria-pressed="true">Fully used GPU</button>
+            </div>
+            <p class="fine">Small clients will share a server. <span class="soon">Not built yet</span></p>
+          </div>
+          <div class="act-visual versus" aria-hidden="true">
+            <div class="slot" id="slotOne"><span>1 Claude Haiku<br>request</span></div>
+            <div class="slot" id="slotDisc"><span>distmo requests for the same money</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="act">
+        <div class="wrap act-split">
+          <div class="act-copy">
+            <h3 class="show-lg">When it isn't sure, it asks the LLM.</h3>
+            <p class="sub">On 5,943 consumer complaints with 11 obvious categories, our model alone scored below Claude Haiku. Sending it only the 16% we were least sure about closed the gap.</p>
+            <div class="ask-score">
+              <div><b class="hot">85.6%</b>right, distmo with Claude Haiku on 16%</div>
+              <div><b>84.1%</b>right, Claude Haiku on everything</div>
+            </div>
+          </div>
+          <div class="act-visual ask" aria-hidden="true">
+            <div class="slot" id="slotOrb"><span><b>84%</b> answered by distmo</span></div>
+            <div class="slot" id="slotAsked"><span><b>16%</b> sent to<br>Claude Haiku</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="show-rail" role="group" aria-label="Jump to a result">
+        <button type="button">Accuracy</button>
+        <button type="button">Cost</button>
+        <button type="button">When unsure</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="numbers" aria-label="Limits and full numbers">
     <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker" data-reveal>Our own measurements on public data</p>
-        <h2 class="h2" data-split>On 5,827 real software tickets, our small model beat the LLM by almost 8 points.</h2>
-        <p class="sub" data-reveal>190 team-specific categories. Neither the model nor its settings had seen these tickets.</p>
-      </div>
+      <p class="limit" data-reveal>When your categories change, the model needs retraining. <span>On newer Jira issues accuracy fell to 20.7%, because 43.6% of them had a category that did not exist in training.</span></p>
 
-      <div class="bento">
-        <article class="card card-acc" data-reveal data-spot>
-          <div class="score">
-            <h3 class="card-h">Accuracy</h3>
-            <div class="race">
-              <div class="race-row">
-                <span class="race-name">distmo</span>
-                <div class="race-track"><i class="race-bar acc" style="--w:63.5"></i></div>
-                <b class="hot" data-count="63.5" data-dec="1" data-suffix="%">63.5%</b>
-              </div>
-              <div class="race-row">
-                <span class="race-name">Claude Haiku 5.5, with one example per category</span>
-                <div class="race-track"><i class="race-bar llm" style="--w:55.7"></i></div>
-                <b data-count="55.7" data-dec="1" data-suffix="%">55.7%</b>
-              </div>
-              <div class="race-row">
-                <span class="race-name">Word-count baseline (TF-IDF)</span>
-                <div class="race-track"><i class="race-bar base" style="--w:52.8"></i></div>
-                <b data-count="52.8" data-dec="1" data-suffix="%">52.8%</b>
-              </div>
-            </div>
+      <details class="fold">
+        <summary>See every number <i aria-hidden="true"></i></summary>
+        <div class="fold-body">
+          <div>
+            <table>
+              <caption>5,827 software tickets, 190 categories</caption>
+              <thead><tr><th></th><th scope="col">distmo</th><th scope="col">Claude Haiku</th><th scope="col">Word count (TF-IDF)</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Accuracy</th><td class="hot">63.5%</td><td>55.7%</td><td>52.8%</td></tr>
+                <tr><th scope="row">Macro F1</th><td class="hot">58.3</td><td>54.8</td><td>42.9</td></tr>
+              </tbody>
+            </table>
+            <p>Macro F1 counts every category equally. Mean of 3 training runs; one LLM run. Claude Haiku 5.5 had one example per category.</p>
           </div>
-          <div class="score">
-            <h3 class="card-h">Macro F1 <span>every category counts equally</span></h3>
-            <div class="race">
-              <div class="race-row">
-                <span class="race-name">distmo</span>
-                <div class="race-track"><i class="race-bar acc" style="--w:58.3"></i></div>
-                <b class="hot" data-count="58.3" data-dec="1">58.3</b>
-              </div>
-              <div class="race-row">
-                <span class="race-name">Claude Haiku</span>
-                <div class="race-track"><i class="race-bar llm" style="--w:54.8"></i></div>
-                <b data-count="54.8" data-dec="1">54.8</b>
-              </div>
-              <div class="race-row">
-                <span class="race-name">Word-count baseline (TF-IDF)</span>
-                <div class="race-track"><i class="race-bar base" style="--w:42.9"></i></div>
-                <b data-count="42.9" data-dec="1">42.9</b>
-              </div>
-            </div>
+          <div>
+            <table>
+              <caption>5,943 consumer complaints, 11 categories</caption>
+              <thead><tr><th></th><th scope="col">distmo alone</th><th scope="col">Claude Haiku</th><th scope="col">distmo, 16% sent to Haiku</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Accuracy</th><td>–</td><td>84.1%</td><td class="hot">85.6%</td></tr>
+                <tr><th scope="row">Macro F1</th><td>64.0</td><td>71.1</td><td class="hot">70.6</td></tr>
+              </tbody>
+            </table>
+            <p>70.6 vs 71.1 is a statistical tie. The mix is 5.3× cheaper than Claude Haiku on a fully used GPU, with the 16% sent to it included.</p>
           </div>
-          <p class="card-note">Public data (Apache Flex issues), not customer data. Mean of 3 training runs; one LLM run.</p>
-        </article>
-
-        <article class="card card-cost" data-reveal data-spot style="--d:.1s">
-          <h3 class="card-h">Times cheaper than Claude Haiku, per request</h3>
-          <dl class="cost-list">
-            <div><dt>Fully used GPU</dt><dd data-count="564" data-suffix="×">564×</dd></div>
-            <div><dt>Own always-on server, 1M requests a month</dt><dd data-count="1.2" data-dec="1" data-suffix="×">1.2×</dd></div>
-            <div><dt>Own always-on server, 10M requests a month</dt><dd data-count="11.9" data-dec="1" data-suffix="×">11.9×</dd></div>
-          </dl>
-          <p class="card-note">On its own always-on server, 10× cheaper starts at about 8.4M requests a month.</p>
-          <p class="card-callout">Small clients share a server. Shared serving is being built.</p>
-        </article>
-      </div>
-
-      <div class="sec-head second">
-        <h2 class="h2" data-split>When categories are few and obvious, the LLM helps.</h2>
-        <p class="sub" data-reveal>On 5,943 new consumer complaints with 11 categories, our model alone scored 7 points below Claude Haiku on macro F1 (64.0 vs 71.1). Sending it only the 16% we were least sure about closed the gap: macro F1 70.6 vs 71.1, a statistical tie, and accuracy 85.6% vs 84.1%.</p>
-      </div>
-
-      <div class="bento">
-        <article class="card card-wide" data-reveal data-spot>
-          <div class="score-pair">
-            <div class="score">
-              <h3 class="card-h">Macro F1 <span>every category counts equally</span></h3>
-            <div class="race">
-              <div class="race-row">
-                <span class="race-name">distmo alone</span>
-                <div class="race-track"><i class="race-bar acc" style="--w:64.0"></i></div>
-                <b class="hot" data-count="64.0" data-dec="1">64.0</b>
-              </div>
-              <div class="race-row">
-                <span class="race-name">Claude Haiku</span>
-                <div class="race-track"><i class="race-bar llm" style="--w:71.1"></i></div>
-                <b data-count="71.1" data-dec="1">71.1</b>
-              </div>
-              <div class="race-row">
-                <span class="race-name">distmo, with the least sure 16% sent to Claude Haiku</span>
-                <div class="race-track"><i class="race-bar mix" style="--w:70.6"></i></div>
-                <b class="hot" data-count="70.6" data-dec="1">70.6</b>
-              </div>
-            </div>
-            </div>
-            <div class="score">
-              <h3 class="card-h">Accuracy</h3>
-            <div class="race">
-              <div class="race-row">
-                <span class="race-name">Claude Haiku</span>
-                <div class="race-track"><i class="race-bar llm" style="--w:84.1"></i></div>
-                <b data-count="84.1" data-dec="1" data-suffix="%">84.1%</b>
-              </div>
-              <div class="race-row">
-                <span class="race-name">distmo, with the least sure 16% sent to Claude Haiku</span>
-                <div class="race-track"><i class="race-bar mix" style="--w:85.6"></i></div>
-                <b class="hot" data-count="85.6" data-dec="1" data-suffix="%">85.6%</b>
-              </div>
-            </div>
-            </div>
+          <div>
+            <table>
+              <caption>Times cheaper than Claude Haiku, per request</caption>
+              <tbody>
+                <tr><th scope="row">Fully used GPU</th><td class="hot">564×</td></tr>
+                <tr><th scope="row">Own always-on server, 10M requests a month</th><td class="hot">11.9×</td></tr>
+                <tr><th scope="row">Own always-on server, 1M requests a month</th><td class="hot">1.2×</td></tr>
+              </tbody>
+            </table>
+            <p>Measured on the software tickets. On its own always-on server, 10× cheaper starts at about 8.4M requests a month. Small clients share a server. Shared serving is being built.</p>
           </div>
-          <div class="stat-line">
-            <b data-count="5.3" data-dec="1" data-suffix="×">5.3×</b>
-            <p>cheaper than Claude Haiku on a fully used GPU, with the 16% sent to it included.</p>
+          <div>
+            <table>
+              <caption>An earlier test: Banking77</caption>
+              <thead><tr><th></th><th scope="col">Claude Haiku, few-shot</th><th scope="col">distmo, before review</th><th scope="col">distmo, after simulated review</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Accuracy</th><td>82.6%</td><td>85.8%</td><td class="hot">89.0%</td></tr>
+                <tr><th scope="row">Cost per 1,000 requests</th><td>$0.0625</td><td></td><td class="hot">$0.0027</td></tr>
+              </tbody>
+            </table>
+            <p>Mean of 3 runs. The cost is 23× lower on a fully used GPU, including the 4.2% of requests still sent to the LLM. With a whole always-on GPU to itself, the LLM is 9× cheaper at 1M requests a month, about equal at 10M, and distmo is 7.4× lower at 100M.</p>
           </div>
-        </article>
+        </div>
+      </details>
 
-        <article class="card card-wide" data-reveal data-spot>
-          <h3 class="card-h">When categories change over time</h3>
-          <div class="stat-line first">
-            <b data-count="20.7" data-dec="1" data-suffix="%">20.7%</b>
-            <p>On newer Jira issues accuracy fell to 20.7%, because 43.6% of them had a category that did not exist in training. Models need retraining as categories change.</p>
-          </div>
-        </article>
-      </div>
-
-      <p class="fine" data-reveal>Software tickets: Apache Flex issues from <a href="https://zenodo.org/records/15719919">The Public Jira Dataset</a>, Montgomery et al., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We filtered the data. Consumer complaints: the Consumer Financial Protection Bureau (CFPB) complaint database. Public data, not customer data.</p>
+      <p class="fine">Software tickets: Apache Flex issues from <a href="https://zenodo.org/records/15719919">The Public Jira Dataset</a>, Montgomery et al., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We filtered the data. Consumer complaints: the Consumer Financial Protection Bureau (CFPB) complaint database. Public data, not customer data.</p>
     </div>
   </section>
 
@@ -279,39 +284,6 @@
       </div>
 
       <div class="bento">
-        <article class="card card-acc" data-reveal data-spot>
-          <h3 class="card-h">Accuracy on held-out tickets</h3>
-          <div class="race" id="race">
-            <div class="race-row">
-              <span class="race-name">Claude Haiku, few-shot</span>
-              <div class="race-track"><i class="race-bar llm" style="--w:82.64"></i></div>
-              <b data-count="82.6" data-dec="1" data-suffix="%">82.6%</b>
-            </div>
-            <div class="race-row">
-              <span class="race-name">distmo, before review</span>
-              <div class="race-track"><i class="race-bar mid" style="--w:85.75"></i></div>
-              <b data-count="85.8" data-dec="1" data-suffix="%">85.8%</b>
-            </div>
-            <div class="race-row">
-              <span class="race-name">distmo, after simulated review</span>
-              <div class="race-track"><i class="race-bar acc" style="--w:88.98"></i></div>
-              <b class="hot" data-count="89.0" data-dec="1" data-suffix="%">89.0%</b>
-            </div>
-          </div>
-          <p class="delta"><span>+6.3 points</span> over the LLM. Mean of 3 runs on the same test tickets.</p>
-        </article>
-
-        <article class="card card-cost" data-reveal data-spot style="--d:.1s">
-          <h3 class="card-h">Cost per 1,000 requests</h3>
-          <div class="big"><b data-count="23" data-suffix="×">23×</b><span>lower</span></div>
-          <div class="coins" id="coins" aria-hidden="true"></div>
-          <div class="legend-row">
-            <span><i class="sw sw-g"></i>LLM $0.0625</span>
-            <span><i class="sw sw-a"></i>distmo $0.0027</span>
-          </div>
-          <p class="card-note">On a fully used GPU, including the 4.2% of requests that still go to the LLM when the model is unsure.</p>
-        </article>
-
         <article class="card card-queue" data-reveal data-spot data-scene="queue">
           <div class="queue-head">
             <h3 class="card-h">Review queue</h3>
@@ -319,36 +291,6 @@
           </div>
           <div class="queue-grid" id="queueGrid" aria-hidden="true"></div>
           <p class="card-note">The queue picked the 500 tickets the model was least sure about. In a simulated review using the dataset's human labels, 304 of the 500 had wrong labels. Fixing them took the model from 85.8% to 89.0%.</p>
-        </article>
-
-        <article class="card card-fall" data-reveal data-spot style="--d:.1s">
-          <h3 class="card-h">Sent back to the LLM</h3>
-          <div class="ring-wrap">
-            <svg class="ring" viewBox="0 0 120 120" aria-hidden="true">
-              <circle cx="60" cy="60" r="52" class="ring-bg"/>
-              <circle cx="60" cy="60" r="52" class="ring-llm" id="ringLlm"/>
-            </svg>
-            <div class="ring-num"><b data-count="4.2" data-dec="1" data-suffix="%">4.2%</b><span>of requests</span></div>
-          </div>
-          <p class="card-note">Only when the model is unsure. The other 95.8% never touch the API.</p>
-        </article>
-
-        <article class="card card-server" data-reveal data-spot>
-          <h3 class="card-h">On one always-on GPU server</h3>
-          <p class="card-note top">Cost per 1,000 requests if one client had a whole always-on GPU to itself. Below about 10M requests a month, that GPU costs more than the LLM. That's why small clients will share servers.</p>
-          <p class="card-callout">With shared serving, you will pay per request, not for a whole GPU. <span class="soon">Not built yet</span></p>
-          <div class="vol" id="vol">
-            <div class="vol-row"><span class="vol-n">1M / month</span>
-              <div class="vol-bars"><i class="llm" style="--w:10.6"></i><i class="acc" style="--w:100"></i></div>
-              <span class="vol-r">LLM 9× cheaper</span></div>
-            <div class="vol-row"><span class="vol-n">10M / month</span>
-              <div class="vol-bars"><i class="llm" style="--w:100"></i><i class="acc" style="--w:98"></i></div>
-              <span class="vol-r">about equal</span></div>
-            <div class="vol-row"><span class="vol-n">100M / month</span>
-              <div class="vol-bars"><i class="llm" style="--w:100"></i><i class="acc" style="--w:13.6"></i></div>
-              <span class="vol-r hot">7.4× lower</span></div>
-          </div>
-          <div class="legend-row"><span><i class="sw sw-g"></i>LLM</span><span><i class="sw sw-a"></i>distmo server</span></div>
         </article>
       </div>
 
@@ -521,6 +463,7 @@
 <script src="js/hero.js"></script>
 <script src="js/demo.js"></script>
 <script src="js/scenes.js"></script>
+<script src="js/tickets.js"></script>
 <script src="js/main.js"></script>
 </body>
 </html>
