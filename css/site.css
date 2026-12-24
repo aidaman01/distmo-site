@@ -170,7 +170,8 @@ h1, h2, h3, p { margin: 0; }
 .sec-head { margin-bottom: clamp(40px, 6vw, 72px); }
 .window { background: var(--s1); border: 1px solid var(--line); border-radius: var(--r-card); box-shadow: var(--halo); overflow: hidden; }
 .win-bar { display: flex; align-items: center; gap: 14px; height: 46px; padding-inline: 16px; border-bottom: 1px solid var(--line); font-size: 13px; color: var(--mute); }
-.win-dots { display: flex; gap: 6px; } .win-dots i { width: 9px; height: 9px; border-radius: 50%; background: var(--s3); }
+.win-dots { display: flex; gap: 6px; } .win-dots i { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; }
+.win-dots i:nth-child(2) { background: #febc2e; } .win-dots i:nth-child(3) { background: #28c840; }
 .win-title { color: var(--soft); }
 .win-tag { margin-left: auto; color: var(--mute); font: 12px var(--mono); }
 @keyframes blink { 50% { opacity: .25 } }
