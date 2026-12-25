@@ -446,6 +446,8 @@ h1, h2, h3, p { margin: 0; }
 .cta-cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; border-top: 1px solid var(--line); padding-top: 32px; }
 .cta-cols h3 { font-size: 15px; font-weight: 500; color: var(--accent); margin-bottom: 10px; }
 .cta-cols p { color: var(--soft); font-size: 15px; max-width: 36ch; }
+.cta-cols p + p { margin-top: 14px; }
+.cta-cols .soon { margin-left: 4px; }
 @media (max-width: 760px) { .cta-cols { grid-template-columns: 1fr; } }
 
 /* ---------- footer ---------- */

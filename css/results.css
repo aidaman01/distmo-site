@@ -18,6 +18,7 @@
 }
 .show .sub { font-size: clamp(15px, 1.2vw, 17px); max-width: 46ch; }
 .show .fine { margin-top: 20px; max-width: 46ch; }
+.show .fine.caveat { margin-top: 12px; color: var(--soft); }
 
 /* act 0 */
 .act-cloud { text-align: center; }
@@ -113,6 +114,12 @@ html:not(.js) #slotLlm { background: linear-gradient(0deg, var(--llm) 55.7%, var
 @media (max-width: 900px) and (max-height: 720px) {
   .live .act-visual { height: auto; }
   .live .act-split { gap: 14px; }
+  /* the accuracy scene carries the longest text: give the towers back some height */
+  .live .act-split:has(.towers) .show-lg { font-size: 28px; }
+  .live .act-split:has(.towers) .sub { margin-top: 8px; line-height: 1.35; }
+  .live .towers .tower-head b { font-size: 36px; }
+  .live .towers .tower-head span { margin-top: 4px; font-size: 13px; }
+  .live .gap-box { font-size: 11px; }
 }
 
 /* ---------- below the show ---------- */

@@ -162,6 +162,7 @@
             <h3 class="show-lg">Our small model beat the LLM by almost 8 points.</h3>
             <p class="sub">Same tickets, same test. The lit dots are the share each model got right.</p>
             <p class="fine">Public data (Apache Flex issues), not customer data. Mean of 3 training runs; one LLM run.</p>
+            <p class="fine caveat">These test tickets came from the same years as the training tickets. On a second project (Apache Hive), tested only on newer tickets and without retraining, Claude Haiku was ahead: 42.4% vs 36.6%. Regular retraining is now being tested.</p>
           </div>
           <div class="act-visual towers">
             <p class="tower-head"><b class="hot" id="numOurs">63.5%</b><span>distmo</span></p>
@@ -234,6 +235,7 @@
               </tbody>
             </table>
             <p>Macro F1 counts every category equally. Mean of 3 training runs; one LLM run. Claude Haiku 5.5 had one example per category.</p>
+            <p>These test tickets came from the same years as the training tickets. On a second project (Apache Hive), tested only on newer tickets and without retraining, Claude Haiku was ahead: 42.4% vs 36.6%. Regular retraining is now being tested.</p>
           </div>
           <div>
             <table>
@@ -322,7 +324,7 @@
               <p>Unsure answers go back to your LLM and into a short review queue. Your staff's corrections can retrain the model weekly.</p>
             </li>
           </ol>
-          <p class="early-note">distmo is early. Not built yet, in progress for the first pilots: similar-ticket explanations, shadow mode, API, shared serving, personal-data removal, running in your cloud.</p>
+          <p class="early-note">distmo is early. Not built yet, in progress for the first pilots: similar-ticket explanations, shadow mode, API, shared serving, running in your cloud. In testing: personal-data removal.</p>
         </div>
 
         <div class="stage window" id="stage" data-active="0" aria-hidden="true">
@@ -434,7 +436,7 @@
   <section class="section cta" id="cta">
     <div class="cta-grid-bg" aria-hidden="true"></div>
     <div class="wrap">
-      <p class="kicker" data-reveal>Free pilot, about a week</p>
+      <p class="kicker" data-reveal>Free pilot, about 4 weeks, from agreeing on categories to your report</p>
       <h2 class="h-cta" data-split>See it on your own tickets before you decide anything.</h2>
       <div class="cta-row" data-reveal>
         <a class="btn btn-white btn-lg" href="mailto:ajdanbliev@gmail.com?subject=distmo%20pilot" data-magnetic>Get a free pilot <span class="arrow">→</span></a>
@@ -443,7 +445,11 @@
       <div class="cta-cols">
         <div data-reveal><h3>You send</h3><p>An export of past requests with the team or category your staff chose. A CSV is fine.</p></div>
         <div data-reveal style="--d:.08s"><h3>You get</h3><p>A report on held-out tickets comparing your current setup, a simple baseline and the small model, on accuracy and cost.</p></div>
-        <div data-reveal style="--d:.16s"><h3>Your data</h3><p>Anonymized before you send it (our own personal-data removal is not built yet), or processed in your own cloud. Used only for the pilot and deleted after.</p></div>
+        <div data-reveal style="--d:.16s"><h3>Your data</h3>
+          <p>Names and contact details are removed on your computer before sending. Used only for the pilot and deleted after.</p>
+          <p>Personal-data removal <span class="soon">In testing</span><br>A tool that runs on your computer and replaces names, emails, phone numbers and addresses before you send anything. It does not catch everything, so you check a sample first.</p>
+          <p>Processing in your own cloud <span class="soon">Not built yet</span></p>
+        </div>
       </div>
     </div>
   </section>
