@@ -1,5 +1,5 @@
-/* Live routing demo: sample tickets arrive, get routed, and the "why" panel shows
-   the closest past tickets. Also renders the ticker chips. Exposed as window.Demo. */
+/* Live routing demo: sample tickets arrive, get routed, and the side panel shows
+   similar past requests. Also renders the ticker chips. Exposed as window.Demo. */
 (function () {
   'use strict';
   const { esc, reduced } = window.FX;
@@ -19,7 +19,7 @@
     const fb = !!item.fallback;
     const tag = fb ? 'Sent to your LLM' : item.tag;
     return `<li class="row ${fb ? 'fb' : ''} ${cls}">
-      <div class="row-text"><small>Sample ticket</small>${esc(item.text)}</div>
+      <div class="row-text"><small>Invented example</small>${esc(item.text)}</div>
       <span class="row-tag">${esc(tag)}</span>
       <div class="row-conf"><span>${fb ? 'unsure' : 'confident'}</span><span class="meter"><i style="--c:${item.conf}"></i></span></div>
       <span class="scan-label">routing…</span>

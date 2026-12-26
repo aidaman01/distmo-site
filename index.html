@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>distmo: small models that do your LLM's job</title>
-<meta name="claude:search" content="Marketing website for distmo, a startup that replaces LLM calls for ticket routing with a small model trained on a team's own routing history. Dark, cinematic landing page with a particle hero that condenses as you scroll, a sample ticket-routing demo, animated benchmark results, a short founder section and a free pilot call to action. Startup landing page, SaaS website, AI product site.">
-<meta name="description" content="distmo trains a small model on how your staff already routed tickets. It costs less to run and is often more accurate.">
+<title>distmo: a small model that sorts requests the way your team does</title>
+<meta name="claude:search" content="Marketing website for distmo, a startup that sorts support requests with a small model trained on a team's own routing history. Dark, cinematic landing page with a particle hero that condenses as you scroll, a sample ticket-routing demo, animated benchmark results, a short founder section and a free pilot call to action. Startup landing page, SaaS website, AI product site.">
+<meta name="description" content="distmo learns from how your staff routed past requests, then does the same for new ones. When it isn't sure, it asks a person or the AI you already use.">
 <link rel="canonical" href="https://distmo-site.vercel.app/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -14,16 +14,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="distmo">
 <meta property="og:url" content="https://distmo-site.vercel.app/">
-<meta property="og:title" content="distmo: small models that do your LLM's job">
-<meta property="og:description" content="distmo trains a small model on how your staff already routed tickets. Cheaper to run than your LLM and often more accurate.">
+<meta property="og:title" content="distmo: a small model that sorts requests the way your team does">
+<meta property="og:description" content="distmo learns from how your staff routed past requests, then does the same for new ones. When it isn't sure, it asks a person or the AI you already use.">
 <meta property="og:image" content="https://distmo-site.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="distmo: Your LLM's job, done by a small model that learns from your team.">
+<meta property="og:image:alt" content="distmo: A small model that sorts requests the way your team does.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@distmoai">
-<meta name="twitter:title" content="distmo: small models that do your LLM's job">
-<meta name="twitter:description" content="distmo trains a small model on how your staff already routed tickets. Cheaper to run than your LLM and often more accurate.">
+<meta name="twitter:title" content="distmo: a small model that sorts requests the way your team does">
+<meta name="twitter:description" content="distmo learns from how your staff routed past requests, then does the same for new ones. When it isn't sure, it asks a person or the AI you already use.">
 <meta name="twitter:image" content="https://distmo-site.vercel.app/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,23 +57,23 @@
   <section class="hero" id="hero" data-scene="hero">
     <div class="hero-sticky">
       <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
-      <div class="hero-label hero-label-llm" id="labelLlm">Your LLM<br><span>huge, general, paid per call</span></div>
+      <div class="hero-label hero-label-llm" id="labelLlm">Your LLM<br><span>huge and general</span></div>
       <div class="hero-label hero-label-orb" id="labelOrb">distmo<br><span>small, trained on your tickets</span></div>
       <div class="hero-copy wrap">
         <p class="kicker">For property management, HOA and short-term rental software</p>
-        <h1 class="h-hero">Your LLM's job, done by a small model that learns from your team.</h1>
-        <p class="lede">You pay an LLM to sort tickets, guest messages and calls into teams. distmo trains a small model on how your staff already routed them: cheaper to run and often more accurate.</p>
+        <h1 class="h-hero">A small model that sorts requests the way your team does.</h1>
+        <p class="lede">distmo learns from how your staff routed past requests, then does the same for new ones. When it isn't sure, it asks a person or the AI you already use.</p>
         <div class="hero-cta">
           <a class="btn btn-white" href="#cta" data-magnetic>Get a free pilot <span class="arrow">→</span></a>
           <a class="btn btn-ghost" href="#results">See the benchmark</a>
         </div>
       </div>
       <div class="hero-foot wrap">
-        <div><b data-count="63.5" data-dec="1" data-suffix="%">63.5%</b><span>distmo, on 5,827 real software tickets</span></div>
-        <div><b class="dim" data-count="55.7" data-dec="1" data-suffix="%">55.7%</b><span>the LLM (Claude&nbsp;Haiku)</span></div>
-        <div><b data-count="190">190</b><span>team-specific categories</span></div>
+        <div><b data-count="74.9" data-dec="1" data-suffix="%">74.9%</b><span>distmo, asking Haiku when unsure</span></div>
+        <div><b class="dim" data-count="75.0" data-dec="1" data-suffix="%">75.0%</b><span>Claude&nbsp;Haiku, shown 8 similar past tickets</span></div>
+        <div><b>1 in 8</b><span>tickets sent to Haiku</span></div>
         <div class="scroll-hint" aria-hidden="true"><i></i>Scroll to distill</div>
-        <p class="hero-note">Accuracy, our own measurements. Public data (Apache Flex issues), not customer data.</p>
+        <p class="hero-note">Accuracy on the newest 2,000 tickets from Apache's infrastructure help desk. Our own measurements on public data, not a customer.</p>
       </div>
     </div>
   </section>
@@ -90,8 +90,8 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker" data-reveal>Routing demo</p>
-        <h2 class="h2" data-split>Each ticket goes to a team, with similar past tickets to show why.</h2>
-        <p class="sub" data-reveal>The model answers when it's confident. Unsure tickets go to your LLM, as today. The similar-ticket view is not built yet; this is a preview.</p>
+        <h2 class="h2" data-split>Each request goes to a team, next to similar ones your team handled before.</h2>
+        <p class="sub" data-reveal>The model answers when it's confident. Unsure tickets go to your LLM, as today.</p>
       </div>
 
       <div class="demo-grid" data-reveal>
@@ -99,7 +99,7 @@
           <div class="win-bar">
             <span class="win-dots"><i></i><i></i><i></i></span>
             <span class="win-title">Incoming requests</span>
-            <span class="win-tag">Sample tickets</span>
+            <span class="win-tag">Invented examples</span>
           </div>
           <ol class="inbox-list" id="inboxList" aria-live="polite"></ol>
           <div class="inbox-foot">
@@ -115,7 +115,7 @@
         </div>
 
         <div class="window why" id="whyPanel">
-          <div class="win-bar"><span class="win-title">Why this team</span><span class="soon">Not built yet</span></div>
+          <div class="win-bar"><span class="win-title">Similar past requests</span><span class="soon">Built, not yet used by a client</span></div>
           <div class="why-body">
             <p class="why-tag"><i class="sw sw-a"></i><span id="whyTag">Maintenance</span></p>
             <p class="why-q" id="whyQ">“Water leaking through the ceiling in 3C”</p>
@@ -127,11 +127,12 @@
               <div class="ref" id="whyA"></div>
               <div class="ref" id="whyB"></div>
             </div>
-            <p class="why-note">It will show the closest past tickets your staff routed, so you can check each answer.</p>
+            <p class="why-note">It shows the closest past requests your staff routed, so you can check each answer.</p>
           </div>
         </div>
       </div>
-      <p class="fine" data-reveal>Illustration with sample tickets.</p>
+      <p class="fine" data-reveal>Illustration with invented examples.</p>
+      <p class="demo-proof" data-reveal>In our infrastructure test, distmo was right <b>87%</b> of the time when 2 or 3 similar requests agreed with it, and <b class="dim">48%</b> when none did. <span>So your team can see which answers to check.</span></p>
     </div>
   </section>
 
@@ -142,7 +143,7 @@
     </div>
   </section>
 
-  <!-- RESULTS: 5,827 dots, one per test ticket, tell the results as you scroll (js/tickets.js) -->
+  <!-- RESULTS: 2,000 dots, one per test ticket, tell the results as you scroll (js/tickets.js) -->
   <section class="show" id="results" aria-label="Results">
     <i class="show-ruler" id="showRuler" aria-hidden="true"></i>
     <div class="show-stage" id="showStage">
@@ -151,44 +152,26 @@
       <div class="act act-cloud">
         <div class="wrap act-copy"><div class="act-text">
           <p class="kicker">Our own measurements on public data</p>
-          <h2 class="show-xl">5,827 real software tickets.</h2>
-          <p class="sub">Every dot is one of them. Our small model and Claude Haiku sorted them all into 190 team-specific categories. Neither our model nor its settings had seen these tickets.</p>
+          <h2 class="show-xl">As good as Claude Haiku on newer tickets, while sending it only 1 in 8.</h2>
+          <p class="sub">Tested on the newest 2,000 tickets from Apache's infrastructure help desk, after training only on older ones. Public data, not a customer. Every dot is one ticket.</p>
         </div></div>
       </div>
 
-      <div class="act">
-        <div class="wrap act-split">
+      <div class="act act-rows">
+        <div class="wrap">
+          <div class="act-visual">
+            <table class="rows" role="table" aria-label="Accuracy and macro F1 on the newest 2,000 infrastructure tickets">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Newest 2,000 tickets</th><td class="bar-cell" role="cell" aria-hidden="true"></td><th scope="col" role="columnheader">Accuracy</th><th scope="col" role="columnheader">Macro F1</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><th scope="row" role="rowheader">distmo, asking Haiku when unsure <span>(12.5% of tickets)</span></th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar is-ours" style="--v:74.9%"></div></td><td role="cell"><b class="acc hot" data-v="74.9">74.9%</b></td><td role="cell" class="f1">55.3</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Claude Haiku, shown 8 similar past tickets</th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar" style="--v:75.0%"></div></td><td role="cell"><b class="acc" data-v="75.0">75.0%</b></td><td role="cell" class="f1">54.3</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Claude Haiku, with regular prompt updates</th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar" style="--v:71.0%"></div></td><td role="cell"><b class="acc" data-v="71.0">71.0%</b></td><td role="cell" class="f1">52.0</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">distmo alone</th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar is-ours" style="--v:72.7%"></div></td><td role="cell"><b class="acc hot" data-v="72.7">72.7%</b></td><td role="cell" class="f1">50.0</td></tr>
+              </tbody>
+            </table>
+          </div>
           <div class="act-copy">
-            <h3 class="show-lg">Our small model beat the LLM by almost 8 points.</h3>
-            <p class="sub">Same tickets, same test. The lit dots are the share each model got right.</p>
-            <p class="fine">Public data (Apache Flex issues), not customer data. Mean of 3 training runs; one LLM run.</p>
-            <p class="fine caveat">These test tickets came from the same years as the training tickets. On a second project (Apache Hive), tested only on newer tickets and without retraining, Claude Haiku was ahead: 42.4% vs 36.6%. Regular retraining is now being tested.</p>
-          </div>
-          <div class="act-visual towers">
-            <p class="tower-head"><b class="hot" id="numOurs">63.5%</b><span>distmo</span></p>
-            <p class="tower-head"><b id="numLlm">55.7%</b><span>Claude Haiku 5.5, with one example per category</span></p>
-            <div class="tower-slot" id="slotOurs"></div>
-            <div class="tower-slot" id="slotLlm"><span class="gap-box">almost 8 points</span></div>
-          </div>
-        </div>
-      </div>
-
-      <div class="act act-cost">
-        <div class="wrap act-split">
-          <div class="act-copy">
-            <h3 class="show-lead">For the price of one Claude Haiku request, distmo answers</h3>
-            <b class="show-num" id="numCost">564</b>
-            <p class="cost-note" id="costNote">when the GPU is fully used.</p>
-            <div class="cost-steps" role="group" aria-label="Requests a month">
-              <button type="button" data-x="1.2" data-note="at 1M requests a month, on its own always-on server." aria-pressed="false">1M a month</button>
-              <button type="button" data-x="11.9" data-note="at 10M requests a month, on its own always-on server." aria-pressed="false">10M a month</button>
-              <button type="button" data-x="564" data-note="when the GPU is fully used." aria-pressed="true">Fully used GPU</button>
-            </div>
-            <p class="fine">Small clients will share a server. <span class="soon">Not built yet</span></p>
-          </div>
-          <div class="act-visual versus" aria-hidden="true">
-            <div class="slot" id="slotOne"><span>1 Claude Haiku<br>request</span></div>
-            <div class="slot" id="slotDisc"><span>distmo requests for the same money</span></div>
+            <p class="fine">distmo is the average of 3 training runs; Haiku ran once. The small differences between the top two are a statistical tie. On a second project, Apache Arrow, distmo reached 95.8%, but that one is easy: 86% of its ticket titles name the right category.</p>
           </div>
         </div>
       </div>
@@ -197,98 +180,138 @@
         <div class="wrap act-split">
           <div class="act-copy">
             <h3 class="show-lg">When it isn't sure, it asks the LLM.</h3>
-            <p class="sub">On 5,943 consumer complaints with 11 obvious categories, our model alone scored below Claude Haiku. Sending it only the 16% we were least sure about closed the gap.</p>
             <div class="ask-score">
-              <div><b class="hot">85.6%</b>right, distmo with Claude Haiku on 16%</div>
-              <div><b>84.1%</b>right, Claude Haiku on everything</div>
+              <div><b class="hot">74.9%</b>right, distmo asking Haiku on 12.5% of tickets</div>
+              <div><b>75.0%</b>right, Claude Haiku on everything, shown 8 similar past tickets</div>
             </div>
           </div>
           <div class="act-visual ask" aria-hidden="true">
-            <div class="slot" id="slotOrb"><span><b>84%</b> answered by distmo</span></div>
-            <div class="slot" id="slotAsked"><span><b>16%</b> sent to<br>Claude Haiku</span></div>
+            <div class="slot" id="slotOrb"><span>answered by distmo</span></div>
+            <div class="slot" id="slotAsked"><span><b>1 in 8</b> sent to<br>Claude Haiku</span></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="act act-cost">
+        <div class="wrap act-split">
+          <div class="act-copy">
+            <h3 class="show-lg">What it costs depends on your volume.</h3>
+            <p class="sub">On a fully used GPU, distmo was 5 to 7 times cheaper than Haiku in the infrastructure test. For one client with its own GPU server, Haiku is still cheaper at 1 million requests a month.</p>
+            <p class="fine">Small clients will share a server. <span class="soon">Not built yet</span></p>
+          </div>
+          <div class="act-visual versus" aria-hidden="true">
+            <div class="slot" id="slotOne"><span>1 Claude Haiku<br>request</span></div>
+            <div class="slot" id="slotSeven"><span><b>5 to 7</b> distmo requests<br>for the same money</span></div>
           </div>
         </div>
       </div>
 
       <div class="show-rail" role="group" aria-label="Jump to a result">
         <button type="button">Accuracy</button>
-        <button type="button">Cost</button>
         <button type="button">When unsure</button>
+        <button type="button">Cost</button>
       </div>
     </div>
   </section>
 
-  <section class="numbers" aria-label="Limits and full numbers">
+  <!-- COST TABLES -->
+  <section class="numbers" id="costs" aria-label="Detailed costs">
     <div class="wrap">
-      <p class="limit" data-reveal>When your categories change, the model needs retraining. <span>On newer Jira issues accuracy fell to 20.7%, because 43.6% of them had a category that did not exist in training.</span></p>
-
       <details class="fold">
-        <summary>See every number <i aria-hidden="true"></i></summary>
-        <div class="fold-body">
+        <summary>See the detailed cost tables <i aria-hidden="true"></i></summary>
+        <div class="num-grid">
           <div>
             <table>
-              <caption>5,827 software tickets, 190 categories</caption>
-              <thead><tr><th></th><th scope="col">distmo</th><th scope="col">Claude Haiku</th><th scope="col">Word count (TF-IDF)</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Accuracy</th><td class="hot">63.5%</td><td>55.7%</td><td>52.8%</td></tr>
-                <tr><th scope="row">Macro F1</th><td class="hot">58.3</td><td>54.8</td><td>42.9</td></tr>
-              </tbody>
-            </table>
-            <p>Macro F1 counts every category equally. Mean of 3 training runs; one LLM run. Claude Haiku 5.5 had one example per category.</p>
-            <p>These test tickets came from the same years as the training tickets. On a second project (Apache Hive), tested only on newer tickets and without retraining, Claude Haiku was ahead: 42.4% vs 36.6%. Regular retraining is now being tested.</p>
-          </div>
-          <div>
-            <table>
-              <caption>5,943 consumer complaints, 11 categories</caption>
-              <thead><tr><th></th><th scope="col">distmo alone</th><th scope="col">Claude Haiku</th><th scope="col">distmo, 16% sent to Haiku</th></tr></thead>
-              <tbody>
-                <tr><th scope="row">Accuracy</th><td>–</td><td>84.1%</td><td class="hot">85.6%</td></tr>
-                <tr><th scope="row">Macro F1</th><td>64.0</td><td>71.1</td><td class="hot">70.6</td></tr>
-              </tbody>
-            </table>
-            <p>70.6 vs 71.1 is a statistical tie. The mix is 5.3× cheaper than Claude Haiku on a fully used GPU, with the 16% sent to it included.</p>
-          </div>
-          <div>
-            <table>
-              <caption>Times cheaper than Claude Haiku, per request</caption>
+              <caption>Apache Flex test: times cheaper than Claude Haiku, per request</caption>
               <tbody>
                 <tr><th scope="row">Fully used GPU</th><td class="hot">564×</td></tr>
                 <tr><th scope="row">Own always-on server, 10M requests a month</th><td class="hot">11.9×</td></tr>
                 <tr><th scope="row">Own always-on server, 1M requests a month</th><td class="hot">1.2×</td></tr>
               </tbody>
             </table>
-            <p>Measured on the software tickets. On its own always-on server, 10× cheaper starts at about 8.4M requests a month. Small clients share a server. Shared serving is being built.</p>
+            <p>Measured on the Apache Flex tickets, not the infrastructure test. On its own always-on server, 10× cheaper starts at about 8.4M requests a month. Small clients will share a server. <span class="soon">Not built yet</span></p>
           </div>
           <div>
             <table>
-              <caption>An earlier test: Banking77</caption>
-              <thead><tr><th></th><th scope="col">Claude Haiku, few-shot</th><th scope="col">distmo, before review</th><th scope="col">distmo, after simulated review</th></tr></thead>
+              <caption>Banking77 test: cost per 1,000 requests</caption>
               <tbody>
-                <tr><th scope="row">Accuracy</th><td>82.6%</td><td>85.8%</td><td class="hot">89.0%</td></tr>
-                <tr><th scope="row">Cost per 1,000 requests</th><td>$0.0625</td><td></td><td class="hot">$0.0027</td></tr>
+                <tr><th scope="row">Claude Haiku, few-shot</th><td>$0.0625</td></tr>
+                <tr><th scope="row">distmo, after simulated review</th><td class="hot">$0.0027</td></tr>
               </tbody>
             </table>
             <p>Mean of 3 runs. The cost is 23× lower on a fully used GPU, including the 4.2% of requests still sent to the LLM. With a whole always-on GPU to itself, the LLM is 9× cheaper at 1M requests a month, about equal at 10M, and distmo is 7.4× lower at 100M.</p>
           </div>
         </div>
       </details>
-
-      <p class="fine">Software tickets: Apache Flex issues from <a href="https://zenodo.org/records/15719919">The Public Jira Dataset</a>, Montgomery et al., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We filtered the data. Consumer complaints: the Consumer Financial Protection Bureau (CFPB) complaint database. Public data, not customer data.</p>
     </div>
   </section>
 
-  <!-- EARLIER TEST: Banking77 -->
+  <!-- EARLIER TESTS: Flex, Hive, complaints, Banking77 -->
   <section class="section earlier" id="earlier">
     <div class="wrap">
       <div class="sec-head">
-        <p class="kicker" data-reveal>An earlier test, on the public Banking77 benchmark</p>
-        <h2 class="h2 h2-sm" data-split>After a simulated review of 500 tickets, the small model beat the LLM by 6 points.</h2>
+        <h2 class="h2" data-split>Earlier tests</h2>
+      </div>
+
+      <div class="num-grid tests">
+        <article data-reveal>
+          <h3>Apache Flex</h3>
+          <table>
+            <caption>5,827 software tickets, 190 team-specific categories</caption>
+            <thead><tr><th></th><th scope="col">distmo</th><th scope="col">Claude Haiku</th><th scope="col">Word count (TF-IDF)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Accuracy</th><td class="hot">63.5%</td><td>55.7%</td><td>52.8%</td></tr>
+              <tr><th scope="row">Macro F1</th><td class="hot">58.3</td><td>54.8</td><td>42.9</td></tr>
+            </tbody>
+          </table>
+          <p class="key">These test tickets came from the same years as the training tickets.</p>
+          <p>When your categories change, the model needs retraining. On newer Jira issues accuracy fell to 20.7%, because 43.6% of them had a category that did not exist in training.</p>
+          <p>Neither our model nor its settings had seen these tickets. Macro F1 counts every category equally. Mean of 3 training runs; one LLM run. Claude Haiku 5.5 had one example per category. Public data, not customer data.</p>
+        </article>
+
+        <article data-reveal style="--d:.08s">
+          <h3>Consumer complaints</h3>
+          <table>
+            <caption>5,943 consumer complaints, 11 obvious categories</caption>
+            <thead><tr><th></th><th scope="col">distmo alone</th><th scope="col">Claude Haiku</th><th scope="col">distmo, 16% sent to Haiku</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Accuracy</th><td>–</td><td>84.1%</td><td class="hot">85.6%</td></tr>
+              <tr><th scope="row">Macro F1</th><td>64.0</td><td>71.1</td><td class="hot">70.6</td></tr>
+            </tbody>
+          </table>
+          <p class="key">Our model alone scored below Claude Haiku. Sending it only the 16% we were least sure about closed the gap.</p>
+          <p>70.6 vs 71.1 is a statistical tie. The mix is 5.3× cheaper than Claude Haiku on a fully used GPU, with the 16% sent to it included.</p>
+        </article>
+
+        <article data-reveal>
+          <h3>Apache Hive</h3>
+          <table>
+            <caption>Newer tickets only, without retraining</caption>
+            <thead><tr><th></th><th scope="col">distmo</th><th scope="col">Claude Haiku</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Accuracy</th><td class="hot">36.6%</td><td>42.4%</td></tr>
+            </tbody>
+          </table>
+          <p class="key">Tested only on newer tickets and without retraining, Claude Haiku was ahead: 42.4% vs 36.6%. Regular retraining is now being tested.</p>
+        </article>
+
+        <article data-reveal style="--d:.08s">
+          <h3>Banking77</h3>
+          <table>
+            <caption>Public banking questions, with a simulated review</caption>
+            <thead><tr><th></th><th scope="col">Claude Haiku, few-shot</th><th scope="col">distmo, before review</th><th scope="col">distmo, after simulated review</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Accuracy</th><td>82.6%</td><td>85.8%</td><td class="hot">89.0%</td></tr>
+            </tbody>
+          </table>
+          <p>Mean of 3 runs. Banking77 is banking questions, not property management tickets. Your pilot tests it on your own tickets.</p>
+        </article>
       </div>
 
       <div class="bento">
         <article class="card card-queue" data-reveal data-spot data-scene="queue">
           <div class="queue-head">
-            <h3 class="card-h">Review queue</h3>
+            <h3 class="card-h">Banking77 review queue</h3>
             <p class="queue-count"><b id="queueCount">304</b><span> of 500 fixed</span></p>
           </div>
           <div class="queue-grid" id="queueGrid" aria-hidden="true"></div>
@@ -296,7 +319,7 @@
         </article>
       </div>
 
-      <p class="fine" data-reveal>Banking77 is banking questions, not property management tickets. Your pilot tests it on your own tickets.</p>
+      <p class="fine" data-reveal>Software tickets: Apache Flex issues from <a href="https://zenodo.org/records/15719919">The Public Jira Dataset</a>, Montgomery et al., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We filtered the data. Consumer complaints: the Consumer Financial Protection Bureau (CFPB) complaint database. Public data, not customer data.</p>
     </div>
   </section>
 
@@ -324,7 +347,7 @@
               <p>Unsure answers go back to your LLM and into a short review queue. Your staff's corrections can retrain the model weekly.</p>
             </li>
           </ol>
-          <p class="early-note">distmo is early. Not built yet, in progress for the first pilots: similar-ticket explanations, shadow mode, API, shared serving, running in your cloud. In testing: personal-data removal.</p>
+          <p class="early-note">distmo is early. Not built yet, in progress for the first pilots: shadow mode, API, shared serving, running in your own cloud. In testing: the personal-data tool.</p>
         </div>
 
         <div class="stage window" id="stage" data-active="0" aria-hidden="true">
@@ -379,7 +402,7 @@
       <div class="sec-head">
         <p class="kicker" data-reveal>What the pilot needs</p>
         <h2 class="h2" data-split>One CSV of past requests. Three required columns.</h2>
-        <p class="sub" data-reveal>5,000 or more staff-labelled tickets: we train on your team's decisions alone. Fewer: we add your LLM's answers and send the 500 tickets the model is least sure about to your staff for a quick review.</p>
+        <p class="sub" data-reveal>Ideally 5,000 or more past requests with the category or person your staff chose. We can start with fewer. No outside AI service is used on your data without your written OK.</p>
       </div>
 
       <div class="pilot-grid">
@@ -446,10 +469,14 @@
         <div data-reveal><h3>You send</h3><p>An export of past requests with the team or category your staff chose. A CSV is fine.</p></div>
         <div data-reveal style="--d:.08s"><h3>You get</h3><p>A report on held-out tickets comparing your current setup, a simple baseline and the small model, on accuracy and cost.</p></div>
         <div data-reveal style="--d:.16s"><h3>Your data</h3>
-          <p>Names and contact details are removed on your computer before sending. Used only for the pilot and deleted after.</p>
+          <p>Names and contact details are removed on your computer before sending. Used only for the pilot. Pilot data is deleted within 14 days of your report.</p>
           <p>Personal-data removal <span class="soon">In testing</span><br>A tool that runs on your computer and replaces names, emails, phone numbers and addresses before you send anything. It does not catch everything, so you check a sample first.</p>
           <p>Processing in your own cloud <span class="soon">Not built yet</span></p>
         </div>
+      </div>
+      <div class="own" data-reveal>
+        <h3>Your model stays yours</h3>
+        <p>The part we train on your requests is used only for you, never for another client. As a paying client, you own it: if you leave, you get a working copy or we delete it. After a free pilot, we delete it unless you continue. We never train our shared model on your data without your written OK.</p>
       </div>
     </div>
   </section>
