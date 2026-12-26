@@ -14,19 +14,19 @@ window.DISTMO = Object.freeze({
     { text: 'Late fee on my rent but I paid on the 1st', tag: 'Billing', conf: 0.93, a: 'charged late fee in error', b: 'payment posted late' }
   ],
   columns: [
-    { name: 'text', need: true, desc: 'The ticket, message or call summary' },
-    { name: 'label', need: true, desc: 'The team or category it went to' },
-    { name: 'label_source', need: true, desc: 'human (staff decision) or llm' },
-    { name: 'client_id', need: false, desc: 'Your customer, for a layer per client' },
-    { name: 'llm_label', need: false, desc: 'Your LLM\u2019s answer, to compare against' },
-    { name: 'anything else', need: false, desc: 'Property, building, vendor, date' }
+    { name: 'text', need: true, desc: 'What the person wrote' },
+    { name: 'label', need: true, desc: 'The category, team or person your staff chose' },
+    { name: 'created_at', need: true, desc: 'The date of the request, so we can test on your newest ones' },
+    { name: 'label_source', need: false, desc: 'Only if some categories were chosen by an AI: human or llm' },
+    { name: 'client_id', need: false, desc: 'Your customer, if you serve several' },
+    { name: 'llm_label', need: false, desc: 'Your AI\u2019s answer, to compare against' }
   ],
   csvRows: [
-    ['"Sink backed up in 12B"', 'maintenance', 'human', 'client_1', 'maintenance'],
-    ['"Need parking pass for guest"', 'access', 'llm', 'client_1', 'access'],
-    ['"Pool hours this weekend?"', 'amenities', 'human', 'client_2', 'guest_services'],
-    ['"Refund for cancelled stay"', 'billing', 'human', 'client_3', 'billing'],
-    ['"AC not cooling, 90 degrees"', 'maintenance', 'llm', 'client_3', 'maintenance']
+    ['"Sink backed up in 12B"', 'maintenance', '2026-03-14 09:20', 'human', 'client_1', 'maintenance'],
+    ['"Need parking pass for guest"', 'access', '2026-03-14 11:05', 'llm', 'client_1', 'access'],
+    ['"Pool hours this weekend?"', 'amenities', '2026-03-15 08:42', 'human', 'client_2', 'guest_services'],
+    ['"Refund for cancelled stay"', 'billing', '2026-03-16 17:30', 'human', 'client_3', 'billing'],
+    ['"AC not cooling, 90 degrees"', 'maintenance', '2026-03-17 14:12', 'llm', 'client_3', 'maintenance']
   ],
   tiles: [
     { title: 'Test on tickets the model never saw', body: 'Held-out tickets labelled by your staff, scored once, after every setting is chosen.',

@@ -4,7 +4,7 @@
   const { esc, reduced } = window.FX;
   const D = window.DISTMO;
   const $ = (id) => document.getElementById(id);
-  const CSV_COLS = ['text', 'label', 'label_source', 'client_id', 'llm_label'];
+  const CSV_COLS = ['text', 'label', 'created_at', 'label_source', 'client_id', 'llm_label'];
   const TOUR_STEP_MS = 1000;             // how long each CSV column stays lit
   const TOUR_DELAY_MS = 1200;            // let the first lines type in before the tour starts
 

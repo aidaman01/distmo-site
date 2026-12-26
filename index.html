@@ -91,7 +91,7 @@
       <div class="sec-head">
         <p class="kicker" data-reveal>Routing demo</p>
         <h2 class="h2" data-split>Each request goes to a team, next to similar ones your team handled before.</h2>
-        <p class="sub" data-reveal>The model answers when it's confident. Unsure tickets go to your LLM, as today.</p>
+        <p class="sub" data-reveal>The model answers when it's confident. Unsure requests go to a person or the AI you already use.</p>
       </div>
 
       <div class="demo-grid" data-reveal>
@@ -105,7 +105,7 @@
           <div class="inbox-foot">
             <div class="legend-row">
               <span><i class="sw sw-a"></i>Answered by distmo</span>
-              <span><i class="sw sw-g"></i>Unsure, sent to your LLM</span>
+              <span><i class="sw sw-g"></i>Unsure, sent to a person or your AI</span>
             </div>
             <div class="demo-ctrl">
               <button class="btn btn-ghost btn-sm" id="demoToggle" type="button" aria-pressed="false">Pause</button>
@@ -292,7 +292,7 @@
               <tr><th scope="row">Accuracy</th><td class="hot">36.6%</td><td>42.4%</td></tr>
             </tbody>
           </table>
-          <p class="key">Tested only on newer tickets and without retraining, Claude Haiku was ahead: 42.4% vs 36.6%. Regular retraining is now being tested.</p>
+          <p class="key">Tested only on newer tickets and without retraining, Claude Haiku was ahead: 42.4% vs 36.6%. After this test we changed the method: distmo now retrains on newer tickets and asks Haiku when it isn't sure. The main result above uses that method.</p>
         </article>
 
         <article data-reveal style="--d:.08s">
@@ -344,7 +344,7 @@
             <li class="step" data-step="2">
               <span class="step-bar"><i></i></span>
               <h3>Improve every week</h3>
-              <p>Unsure answers go back to your LLM and into a short review queue. Your staff's corrections can retrain the model weekly.</p>
+              <p>Unsure answers go into a short review file. Your staff's corrections are used to retrain the model.</p>
             </li>
           </ol>
           <p class="early-note">distmo is early. Not built yet, in progress for the first pilots: shadow mode, API, shared serving, running in your own cloud. In testing: the personal-data tool.</p>
@@ -401,7 +401,7 @@
     <div class="wrap">
       <div class="sec-head">
         <p class="kicker" data-reveal>What the pilot needs</p>
-        <h2 class="h2" data-split>One CSV of past requests. Three required columns.</h2>
+        <h2 class="h2" data-split>One file of past requests. Three columns.</h2>
         <p class="sub" data-reveal>Ideally 5,000 or more past requests with the category or person your staff chose. We can start with fewer. No outside AI service is used on your data without your written OK.</p>
       </div>
 
@@ -466,7 +466,7 @@
         <button class="btn btn-ghost btn-lg" id="copyMail" type="button">Copy email <span class="mono" id="mailText">ajdanbliev@gmail.com</span></button>
       </div>
       <div class="cta-cols">
-        <div data-reveal><h3>You send</h3><p>An export of past requests with the team or category your staff chose. A CSV is fine.</p></div>
+        <div data-reveal><h3>You send</h3><p>An export of past requests with the date and the category or person your staff chose. Excel or CSV is fine.</p></div>
         <div data-reveal style="--d:.08s"><h3>You get</h3><p>A report on held-out tickets comparing your current setup, a simple baseline and the small model, on accuracy and cost.</p></div>
         <div data-reveal style="--d:.16s"><h3>Your data</h3>
           <p>Names and contact details are removed on your computer before sending. Used only for the pilot. Pilot data is deleted within 14 days of your report.</p>

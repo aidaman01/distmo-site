@@ -2,12 +2,10 @@
    pinned "how it works" steps and the footer wordmark. Exposed as window.Scenes. */
 (function () {
   'use strict';
-  const { clamp, esc, reduced, pinProgress } = window.FX;
+  const { clamp, esc, reduced, pinProgress, playFor } = window.FX;
   const QUEUE_SIZE = 500;
   const QUEUE_FIXED = 304;
-  /* Where the card's top edge is, as a share of screen height, when the queue starts and ends. */
-  const QUEUE_START = 0.95;
-  const QUEUE_END = 0.42;
+  const QUEUE_MS = 1300;
   const STEP_COUNT = 3;
   const $ = (id) => document.getElementById(id);
 
@@ -37,10 +35,9 @@
     const grid = $('queueGrid');
     if (!grid) return null;
     grid.innerHTML = '<i></i>'.repeat(QUEUE_SIZE);
-    // The HTML holds the final count for crawlers and no-JS readers; the scroll scene counts up from 0.
-    const count = $('queueCount');
-    if (count) count.textContent = '0';
-    return { cells: Array.from(grid.children), fixed: seededPick(QUEUE_SIZE, QUEUE_FIXED, 77), shown: 0 };
+    const queue = { cells: Array.from(grid.children), fixed: seededPick(QUEUE_SIZE, QUEUE_FIXED, 77), shown: 0 };
+    drawQueue(queue, 1);   // finished by default: it only counts from 0 while it plays
+    return queue;
   }
 
   function buildFlow() {
@@ -89,11 +86,8 @@
     words.forEach((w, i) => w.classList.toggle('lit', i < lit));
   }
 
-  function updateQueue(q, card) {
-    if (!q || !card) return;
-    const top = card.getBoundingClientRect().top / window.innerHeight;
-    const p = clamp((QUEUE_START - top) / (QUEUE_START - QUEUE_END), 0, 1);
-    const target = Math.round(p * QUEUE_SIZE);
+  function drawQueue(q, k) {
+    const target = Math.round(clamp(k, 0, 1) * QUEUE_SIZE);
     if (target === q.shown) return;
     const [from, to] = target > q.shown ? [q.shown, target] : [target, q.shown];
     for (let i = from; i < to; i++) {
@@ -105,6 +99,17 @@
     let fixedCount = 0;
     for (let i = 0; i < target; i++) if (q.fixed.has(i)) fixedCount++;
     $('queueCount').textContent = String(fixedCount);
+  }
+
+  /* Plays once, as the count comes on screen, and always finishes by itself (see FX.playFor). */
+  function playQueueOnce(q) {
+    if (!q || !('IntersectionObserver' in window)) return;
+    const queueObserver = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      queueObserver.disconnect();
+      playFor(QUEUE_MS, (k) => drawQueue(q, k));
+    });
+    queueObserver.observe($('queueCount'));
   }
 
   function updateHow(section, stage, steps) {
@@ -128,7 +133,6 @@
 
     const hero = $('hero');
     const statement = document.querySelector('[data-scene="statement"]');
-    const queueCard = document.querySelector('[data-scene="queue"]');
     const how = $('how');
     const stage = $('stage');
     const steps = Array.from(document.querySelectorAll('#steps .step'));
@@ -136,12 +140,13 @@
 
     if (reduced()) {
       words.forEach((w) => w.classList.add('lit'));
-      if (queue) { queue.cells.forEach((c, i) => c.classList.add('seen', ...(queue.fixed.has(i) ? ['fix'] : []))); $('queueCount').textContent = String(QUEUE_FIXED); }
       if (stage) stage.dataset.active = '2';
       steps.forEach((li) => { li.classList.add('is-on'); li.style.setProperty('--sp', '1'); });
       if (footWord) footWord.style.setProperty('--fp', '1');
       return;
     }
+
+    playQueueOnce(queue);
 
     // One update per frame, and only after a scroll or resize.
     let queued = false;
@@ -149,7 +154,6 @@
       queued = false;
       if (hero) window.Hero.setProgress(pinProgress(hero));
       updateStatement(words, statement);
-      updateQueue(queue, queueCard);
       updateHow(how, stage, steps);
       if (footWord) {
         const r = footWord.getBoundingClientRect();

@@ -27,24 +27,46 @@
     ).join(' ');
   }
 
-  /* ---- count up numbers ---- */
-  /* The HTML already holds each final value (for crawlers, link previews and no-JS readers);
-     this only replays it from 0 once the number reaches the screen. */
-  const COUNT_MS = 1600;
-  const formatCount = (el, v) => v.toFixed(parseInt(el.dataset.dec || '0', 10)) + (el.dataset.suffix || '');
+  /* ---- anything that counts ----
+     Calls draw(0..1) for ms milliseconds. A timer, not only animation frames, makes sure draw(1) happens:
+     also when frames are slow or paused, and at once when the tab goes to the background. */
+  const COUNT_MS = 1300;
+  const FINISH_GRACE_MS = 100;   // the timer ends the count by 1.4 s even if no frame ever ran
 
-  function countUp(el) {
-    const target = parseFloat(el.dataset.count);
-    const fmt = (v) => formatCount(el, v);
-    if (reduced()) { el.textContent = fmt(target); return; }
-    const dur = COUNT_MS;
+  function playFor(ms, draw) {
+    if (reduced() || document.hidden) { draw(1); return () => {}; }
+    let done = false, timer = 0;
+    const onHide = () => { if (document.hidden) finish(); };
+    function finish() {
+      if (done) return;
+      done = true;
+      clearTimeout(timer);
+      document.removeEventListener('visibilitychange', onHide);
+      draw(1);
+    }
+    timer = setTimeout(finish, ms + FINISH_GRACE_MS);
+    document.addEventListener('visibilitychange', onHide);
     const t0 = performance.now();
-    const step = (t) => {
-      const k = clamp((t - t0) / dur, 0, 1);
-      el.textContent = fmt(target * (1 - Math.pow(1 - k, 4)));
-      if (k < 1) requestAnimationFrame(step);
+    const step = () => {
+      if (done) return;
+      const k = (performance.now() - t0) / ms;
+      if (k >= 1) { finish(); return; }
+      draw(k);
+      requestAnimationFrame(step);
     };
+    draw(0);
     requestAnimationFrame(step);
+    return finish;
+  }
+
+  /* The HTML already holds each final value (for crawlers, link previews and no-JS readers);
+     this only replays it from 0, and ends on the exact text from the HTML. */
+  function countUp(el) {
+    const target = parseFloat(el.dataset.count), final = el.textContent;
+    const digits = parseInt(el.dataset.dec || '0', 10), suffix = el.dataset.suffix || '';
+    playFor(COUNT_MS, (k) => {
+      el.textContent = k >= 1 ? final : (target * (1 - Math.pow(1 - k, 4))).toFixed(digits) + suffix;
+    });
   }
 
   /* ---- reveal on enter ----
@@ -52,40 +74,29 @@
      so text has finished moving by the time it is on screen. Anything already on
      screen at load is shown at once, with no transition. */
   const REVEAL_LEAD = '0px 0px 25% 0px';
-  const COUNT_MARGIN = '0px 0px -8% 0px';
-  const COUNT_VISIBLE = 0.6; // share of the number that must be on screen; 1 can fail on sub-pixel layouts
 
   function initReveal() {
     document.querySelectorAll('[data-split]').forEach(splitWords);
-    const targets = Array.from(document.querySelectorAll('[data-reveal], [data-split], .card, [data-count]'));
-    const show = (el) => { el.classList.add('in'); if (el.dataset.count) countUp(el); };
+    const targets = Array.from(document.querySelectorAll('[data-reveal], [data-split], .card'));
+    const show = (el) => el.classList.add('in');
     if (!('IntersectionObserver' in window) || reduced()) { targets.forEach(show); return; }
-    // Numbers wait at 0 until they reach the screen (the HTML keeps the real values).
-    targets.filter((el) => el.dataset.count).forEach((el) => { el.textContent = formatCount(el, 0); });
 
     const vh = window.innerHeight;
-    const onScreen = targets.filter((el) => {
-      const r = el.getBoundingClientRect();
-      return r.top < vh && r.bottom > 0 && !el.dataset.count;
-    });
+    const isOnScreen = (el) => { const r = el.getBoundingClientRect(); return r.top < vh && r.bottom > 0; };
+    const onScreen = targets.filter(isOnScreen);
+    // Numbers count up only if they are on screen at load. Anywhere else they simply show their value.
+    Array.from(document.querySelectorAll('[data-count]')).filter(isOnScreen).forEach(countUp);
     onScreen.forEach((el) => { el.classList.add('instant'); show(el); });
     requestAnimationFrame(() => requestAnimationFrame(() => onScreen.forEach((el) => el.classList.remove('instant'))));
 
-    const observeOnce = (options) => {
-      const observer = new IntersectionObserver((entries) => {
-        entries.forEach((e) => {
-          if (!e.isIntersecting) return;
-          show(e.target);
-          observer.unobserve(e.target);
-        });
-      }, options);
-      return observer;
-    };
-    // Fades start early; count-ups wait until the number is actually on screen.
-    const revealObserver = observeOnce({ threshold: 0, rootMargin: REVEAL_LEAD });
-    const countObserver = observeOnce({ threshold: COUNT_VISIBLE, rootMargin: COUNT_MARGIN });
-    targets.filter((el) => !onScreen.includes(el))
-      .forEach((el) => (el.dataset.count ? countObserver : revealObserver).observe(el));
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        show(e.target);
+        revealObserver.unobserve(e.target);
+      });
+    }, { threshold: 0, rootMargin: REVEAL_LEAD });
+    targets.filter((el) => !onScreen.includes(el)).forEach((el) => revealObserver.observe(el));
   }
 
   /* ---- magnetic buttons ---- */
@@ -178,7 +189,7 @@
   }
 
   window.FX = Object.freeze({
-    reduced, clamp, lerp, esc, pinProgress,
+    reduced, clamp, lerp, esc, pinProgress, playFor,
     initReveal, initMagnetic, initSpotlight, initChrome, initMarquees
   });
 })();

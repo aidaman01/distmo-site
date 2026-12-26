@@ -17,7 +17,7 @@
 
   function rowHtml(item, k, cls) {
     const fb = !!item.fallback;
-    const tag = fb ? 'Sent to your LLM' : item.tag;
+    const tag = fb ? 'A person or your AI' : item.tag;
     return `<li class="row ${fb ? 'fb' : ''} ${cls}">
       <div class="row-text"><small>Invented example</small>${esc(item.text)}</div>
       <span class="row-tag">${esc(tag)}</span>
@@ -91,7 +91,7 @@
 
   function initTicker() {
     const rows = document.querySelectorAll('.ticker-row');
-    const chip = (it) => `<span class="chip">${esc(it.text)}<span class="chip-tag ${it.fallback ? 'fb' : ''}">${esc(it.fallback ? 'your LLM' : it.tag)}</span></span>`;
+    const chip = (it) => `<span class="chip">${esc(it.text)}<span class="chip-tag ${it.fallback ? 'fb' : ''}">${esc(it.fallback ? 'a person or your AI' : it.tag)}</span></span>`;
     rows.forEach((row, r) => {
       const order = r === 0 ? POOL : POOL.slice().reverse();
       const html = order.map(chip).join('');

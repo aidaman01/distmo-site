@@ -7,7 +7,7 @@
    final state is drawn once. */
 (function () {
   'use strict';
-  const { clamp, reduced, pinProgress } = window.FX;
+  const { clamp, reduced, pinProgress, playFor } = window.FX;
 
   const TICKETS = 2000;
   const ROWS = 4;                        // one table row per model, each ticket once per row
@@ -23,7 +23,7 @@
   const ACT_STARTS = [0, 0.14, 0.46, 0.74];
   const JUMP_INSET = 0.03;               // land a little inside an act when jumping to it
 
-  const RACE_DELAY = 0.9, RACE_SECONDS = 1.9;
+  const RACE_MS = 1300, RACE_HOLD = 0.2; // the first fifth lets the rows form before they light up
   const DPR_MAX = 2;
   const NARROW = 900;                    // same breakpoint as results.css
   const MIN_LIVE_HEIGHT = 500, MIN_LIVE_HEIGHT_NARROW = 610;
@@ -45,7 +45,7 @@
   let section, stage, canvas, ctx, acts, rail, bars, scores, topScore;
   let W = 0, H = 0, L = null, dprCap = DPR_MAX;
   let act = 0;
-  let race = 0, raceClock = 0, raceWait = RACE_DELAY;
+  let race = 1, endRace = () => {};      // 1 = final numbers; below 1 only while the race runs
   let live = false, running = false, onScreen = false, last = 0;
   const perf = { total: 0, frames: 0 };
   const mouse = { x: -9999, y: -9999 };
@@ -243,13 +243,14 @@
     scores.forEach((m) => setText(m.el, `${Math.min(v, m.share * 100).toFixed(1)}%`));
   }
 
-  function tickNumbers(dt) {
-    if (act === 0) { raceClock = 0; raceWait = RACE_DELAY; }
-    else if (act > 1) raceClock = 1;
-    else if (raceWait > 0) raceWait -= dt;
-    else raceClock = Math.min(1, raceClock + dt / RACE_SECONDS);
-    race = easeOut(raceClock);
-    writeNumbers();
+  /* The race plays each time you scroll down into the table. FX.playFor ends it on time whatever happens. */
+  function onActChange(before) {
+    endRace();
+    if (act !== 1 || before !== 0) return;
+    endRace = playFor(RACE_MS, (k) => {
+      race = easeOut(clamp((k - RACE_HOLD) / (1 - RACE_HOLD), 0, 1));
+      writeNumbers();
+    });
   }
 
   /* On slow machines draw at normal instead of retina sharpness. */
@@ -267,7 +268,6 @@
     const ms = last ? now - last : 16;
     last = now;
     const dt = Math.min(ms, 50) / 1000;
-    tickNumbers(dt);
     aim(act, now / 1000);
     move(dt);
     ctx.clearRect(0, 0, W, H);
@@ -288,7 +288,9 @@
   function onScroll() {
     if (!live) return;
     const p = pinProgress(section);
+    const before = act;
     act = lastIndex(ACT_STARTS, p);
+    if (act !== before) onActChange(before);
     acts.forEach((el, i) => el.classList.toggle('on', i === act));
     rail.forEach((b, i) => {
       const from = ACT_STARTS[i + 1], to = ACT_STARTS[i + 2] || 1;
@@ -305,7 +307,7 @@
   }
 
   function drawStill() {
-    race = 1;
+    endRace();
     measure();
     ctx.clearRect(0, 0, W, H);
     acts.forEach((_, i) => { ts.fill(0); aim(i, 0); jumpToTargets(); drawDots(); });

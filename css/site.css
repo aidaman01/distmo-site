@@ -240,7 +240,7 @@ h1, h2, h3, p { margin: 0; }
 .why-note { margin-top: auto; color: var(--mute); font-size: 13px; }
 @media (max-width: 900px) { .demo-grid { grid-template-columns: 1fr; } .row { grid-template-columns: minmax(0, 1fr) auto; } .row-conf { display: none; } }
 @media (max-width: 520px) {
-  .row-tag { display: block; max-width: 128px; overflow: hidden; text-overflow: ellipsis; }
+  .row-tag { display: block; max-width: 160px; overflow: hidden; text-overflow: ellipsis; }
   .row-tag::before { display: inline-block; margin-right: 7px; vertical-align: 1px; }
   .demo-ctrl { margin-left: 0; }
 }
@@ -388,8 +388,8 @@ h1, h2, h3, p { margin: 0; }
 @media (max-width: 900px) and (max-height: 655px) { .stage { display: none; } }
 
 /* ---------- pilot ---------- */
-.pilot-grid { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 20px; align-items: start; }
-.csv-body { padding: 18px 20px; font-size: 13px; line-height: 2; min-height: 300px; overflow-x: auto; white-space: pre; color: var(--soft); }
+.pilot-grid { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 20px; align-items: start; }
+.csv-body { padding: 18px 20px; font-size: 12px; line-height: 2; min-height: 300px; overflow-x: auto; white-space: pre; color: var(--soft); }
 .csv-body .hd { color: var(--ink); }
 .csv-line { display: block; width: max-content; clip-path: inset(0 100% 0 0); }
 .csv-body.in .csv-line { animation: typeLine .7s steps(28) forwards; animation-delay: calc(var(--i) * .42s); }
