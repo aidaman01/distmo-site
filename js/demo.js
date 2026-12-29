@@ -99,8 +99,21 @@
     });
   }
 
+  /* The recorded demo, shown under the animated one as soon as DISTMO.demoVideo is set. */
+  function initVideo() {
+    const box = $('demoVideo');
+    const video = window.DISTMO.demoVideo;
+    if (!box || !video || !video.src) return;
+    const captions = video.captions ? `<track kind="captions" srclang="en" label="English" src="${esc(video.captions)}" default>` : '';
+    box.innerHTML = `<video controls playsinline preload="metadata" src="${esc(video.src)}" poster="${esc(video.poster || '')}" aria-label="${esc(video.title || 'distmo demo')}">${captions}</video>`;
+    box.querySelector('video').addEventListener('error', () => { box.hidden = true; }); // never leave a broken player
+    box.hidden = false;
+  }
+
   function init() {
+    if (!$('inboxList')) return;
     initTicker();
+    initVideo();
     render(false);
     updateWhy(latestRouted());
     initControls();

@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>distmo: a small model that sorts requests the way your team does</title>
-<meta name="claude:search" content="Marketing website for distmo, a startup that sorts support requests with a small model trained on a team's own routing history. Dark, cinematic landing page with a particle hero that condenses as you scroll, a sample ticket-routing demo, animated benchmark results, a short founder section and a free pilot call to action. Startup landing page, SaaS website, AI product site.">
-<meta name="description" content="distmo learns from how your staff routed past requests, then does the same for new ones. When it isn't sure, it asks a person or the AI you already use.">
+<title>distmo sorts requests the way your team does</title>
+<meta name="claude:search" content="Marketing website for distmo, a startup whose small AI model sorts incoming requests the way a team already does. For property management, HOA and short-term rental companies. Dark, cinematic landing page with a particle hero that condenses as you scroll, a request-sorting demo, animated test results on public city data, a short founder section and a free pilot call to action. Startup landing page, SaaS website, AI product site.">
+<meta name="description" content="A small AI model learns from your past requests. It suggests the right category for each new one, shows similar past requests, and asks a person when it isn't sure.">
 <link rel="canonical" href="https://distmo-site.vercel.app/">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
@@ -14,16 +14,16 @@
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="distmo">
 <meta property="og:url" content="https://distmo-site.vercel.app/">
-<meta property="og:title" content="distmo: a small model that sorts requests the way your team does">
-<meta property="og:description" content="distmo learns from how your staff routed past requests, then does the same for new ones. When it isn't sure, it asks a person or the AI you already use.">
+<meta property="og:title" content="distmo sorts requests the way your team does">
+<meta property="og:description" content="A small AI model learns from your past requests. It suggests the right category for each new one, shows similar past requests, and asks a person when it isn't sure.">
 <meta property="og:image" content="https://distmo-site.vercel.app/og.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
-<meta property="og:image:alt" content="distmo: A small model that sorts requests the way your team does.">
+<meta property="og:image:alt" content="distmo sorts requests the way your team does.">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:site" content="@distmoai">
-<meta name="twitter:title" content="distmo: a small model that sorts requests the way your team does">
-<meta name="twitter:description" content="distmo learns from how your staff routed past requests, then does the same for new ones. When it isn't sure, it asks a person or the AI you already use.">
+<meta name="twitter:title" content="distmo sorts requests the way your team does">
+<meta name="twitter:description" content="A small AI model learns from your past requests. It suggests the right category for each new one, shows similar past requests, and asks a person when it isn't sure.">
 <meta name="twitter:image" content="https://distmo-site.vercel.app/og.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -47,6 +47,7 @@
     <a href="#results">Results</a>
     <a href="#how">How it works</a>
     <a href="#pilot">Pilot</a>
+    <a href="all-tests.html">All tests</a>
   </nav>
   <a class="btn btn-white btn-sm" href="#cta" data-magnetic>Get a free pilot</a>
 </header>
@@ -57,30 +58,30 @@
   <section class="hero" id="hero" data-scene="hero">
     <div class="hero-sticky">
       <canvas class="hero-canvas" id="heroCanvas" aria-hidden="true"></canvas>
-      <div class="hero-label hero-label-llm" id="labelLlm">Your LLM<br><span>huge and general</span></div>
-      <div class="hero-label hero-label-orb" id="labelOrb">distmo<br><span>small, trained on your tickets</span></div>
+      <div class="hero-label hero-label-llm" id="labelLlm">Your past requests<br><span>and the category your team chose</span></div>
+      <div class="hero-label hero-label-orb" id="labelOrb">distmo<br><span>small, trained on your requests</span></div>
       <div class="hero-copy wrap">
-        <p class="kicker">For property management, HOA and short-term rental software</p>
-        <h1 class="h-hero">A small model that sorts requests the way your team does.</h1>
-        <p class="lede">distmo learns from how your staff routed past requests, then does the same for new ones. When it isn't sure, it asks a person or the AI you already use.</p>
+        <p class="kicker">For property management, HOA and short-term rentals</p>
+        <h1 class="h-hero">distmo sorts requests the way your team does.</h1>
+        <p class="lede">A small AI model learns from your past requests. It suggests the right category for each new one, shows similar past requests, and asks a person when it isn't sure.</p>
         <div class="hero-cta">
           <a class="btn btn-white" href="#cta" data-magnetic>Get a free pilot <span class="arrow">→</span></a>
-          <a class="btn btn-ghost" href="#results">See the benchmark</a>
+          <a class="btn btn-ghost" href="#results">See the results</a>
         </div>
       </div>
       <div class="hero-foot wrap">
-        <div><b data-count="74.9" data-dec="1" data-suffix="%">74.9%</b><span>distmo, asking Haiku when unsure</span></div>
-        <div><b class="dim" data-count="75.0" data-dec="1" data-suffix="%">75.0%</b><span>Claude&nbsp;Haiku, shown 8 similar past tickets</span></div>
-        <div><b>1 in 8</b><span>tickets sent to Haiku</span></div>
-        <div class="scroll-hint" aria-hidden="true"><i></i>Scroll to distill</div>
-        <p class="hero-note">Accuracy on the newest 2,000 tickets from Apache's infrastructure help desk. Our own measurements on public data, not a customer.</p>
+        <div><b data-count="83" data-suffix="%">83%</b><span>right department</span></div>
+        <div><b data-count="86" data-suffix="%">86%</b><span>right category in its top 3 suggestions</span></div>
+        <div><b data-count="68" data-suffix="%">68%</b><span>exact category, out of 71</span></div>
+        <div class="scroll-hint" aria-hidden="true"><i></i>Scroll</div>
+        <p class="hero-note">Tested on 2,881 real requests that residents sent to the City of Baton Rouge. Public city data, not a customer. Repeated texts and texts under 3 words were left out.</p>
       </div>
     </div>
   </section>
 
   <!-- TICKER -->
   <section class="ticker" aria-label="Sample requests">
-    <p class="wrap ticker-label">Sample requests</p>
+    <p class="wrap ticker-label">Sample requests, invented</p>
     <div class="ticker-row" data-marquee="1"></div>
     <div class="ticker-row" data-marquee="-1"></div>
   </section>
@@ -132,18 +133,12 @@
         </div>
       </div>
       <p class="fine" data-reveal>Illustration with invented examples.</p>
-      <p class="demo-proof" data-reveal>In our infrastructure test, distmo was right <b>87%</b> of the time when 2 or 3 similar requests agreed with it, and <b class="dim">48%</b> when none did. <span>So your team can see which answers to check.</span></p>
+      <!-- Filled by js/demo.js once demoVideo is set in js/data.js. Until then it stays hidden. -->
+      <div class="demo-video" id="demoVideo" hidden></div>
     </div>
   </section>
 
-  <!-- STATEMENT: words light up with scroll -->
-  <section class="statement" data-scene="statement">
-    <div class="wrap">
-      <p class="statement-text" id="statement">We don't check your LLM. On routing, you need it far less.</p>
-    </div>
-  </section>
-
-  <!-- RESULTS: 2,000 dots, one per test ticket, tell the results as you scroll (js/tickets.js) -->
+  <!-- RESULTS: one dot per test request; the dots tell the results as you scroll (js/tickets.js) -->
   <section class="show" id="results" aria-label="Results">
     <i class="show-ruler" id="showRuler" aria-hidden="true"></i>
     <div class="show-stage" id="showStage">
@@ -152,174 +147,97 @@
       <div class="act act-cloud">
         <div class="wrap act-copy"><div class="act-text">
           <p class="kicker">Our own measurements on public data</p>
-          <h2 class="show-xl">As good as Claude Haiku on newer tickets, while sending it only 1 in 8.</h2>
-          <p class="sub">Tested on the newest 2,000 tickets from Apache's infrastructure help desk, after training only on older ones. Public data, not a customer. Every dot is one ticket.</p>
+          <h2 class="show-xl">Tested on 2,881 real requests from residents.</h2>
+          <p class="sub">They were sent to the City of Baton Rouge. Public city data, not a customer. Repeated texts and texts under 3 words were left out. Every dot is one request.</p>
         </div></div>
       </div>
 
       <div class="act act-rows">
         <div class="wrap">
+          <div class="act-copy"><h3 class="show-lg">Baton Rouge, Louisiana</h3></div>
           <div class="act-visual">
-            <table class="rows" role="table" aria-label="Accuracy and macro F1 on the newest 2,000 infrastructure tickets">
-              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Newest 2,000 tickets</th><td class="bar-cell" role="cell" aria-hidden="true"></td><th scope="col" role="columnheader">Accuracy</th><th scope="col" role="columnheader">Macro F1</th></tr></thead>
+            <table class="rows" role="table" aria-label="Results on 2,881 Baton Rouge requests">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">2,881 requests, 71 categories</th><td class="bar-cell" role="cell" aria-hidden="true"></td><th scope="col" role="columnheader">Right</th></tr></thead>
               <tbody role="rowgroup">
-                <tr role="row"><th scope="row" role="rowheader">distmo, asking Haiku when unsure <span>(12.5% of tickets)</span></th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar is-ours" style="--v:74.9%"></div></td><td role="cell"><b class="acc hot" data-v="74.9">74.9%</b></td><td role="cell" class="f1">55.3</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">Claude Haiku, shown 8 similar past tickets</th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar" style="--v:75.0%"></div></td><td role="cell"><b class="acc" data-v="75.0">75.0%</b></td><td role="cell" class="f1">54.3</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">Claude Haiku, with regular prompt updates</th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar" style="--v:71.0%"></div></td><td role="cell"><b class="acc" data-v="71.0">71.0%</b></td><td role="cell" class="f1">52.0</td></tr>
-                <tr role="row"><th scope="row" role="rowheader">distmo alone</th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar is-ours" style="--v:72.7%"></div></td><td role="cell"><b class="acc hot" data-v="72.7">72.7%</b></td><td role="cell" class="f1">50.0</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Right department</th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar is-ours" style="--v:83%"></div></td><td role="cell"><b class="acc hot" data-v="83">83%</b></td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Right category in its top 3 suggestions</th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar is-ours" style="--v:86%"></div></td><td role="cell"><b class="acc hot" data-v="86">86%</b></td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Exact category</th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar is-ours" style="--v:68%"></div></td><td role="cell"><b class="acc hot" data-v="68">68%</b></td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Exact category, simple word matching</th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar" style="--v:66%"></div></td><td role="cell"><b class="acc" data-v="66">66%</b></td></tr>
               </tbody>
             </table>
           </div>
-          <div class="act-copy">
-            <p class="fine">distmo is the average of 3 training runs; Haiku ran once. The small differences between the top two are a statistical tie. On a second project, Apache Arrow, distmo reached 95.8%, but that one is easy: 86% of its ticket titles name the right category.</p>
-          </div>
+          <div class="act-copy"><p class="verdict">Simple word matching picked the exact category for 66%.</p></div>
         </div>
       </div>
 
       <div class="act">
         <div class="wrap act-split">
           <div class="act-copy">
-            <h3 class="show-lg">When it isn't sure, it asks the LLM.</h3>
-            <div class="ask-score">
-              <div><b class="hot">74.9%</b>right, distmo asking Haiku on 12.5% of tickets</div>
-              <div><b>75.0%</b>right, Claude Haiku on everything, shown 8 similar past tickets</div>
-            </div>
+            <h3 class="show-lg">When it isn't sure, it asks a person.</h3>
+            <p class="sub">distmo was sure enough to answer <b>37%</b> of the requests on its own, and <b>90%</b> of those matched the city's category. The rest would go to a person.</p>
           </div>
           <div class="act-visual ask" aria-hidden="true">
-            <div class="slot" id="slotOrb"><span>answered by distmo</span></div>
-            <div class="slot" id="slotAsked"><span><b>1 in 8</b> sent to<br>Claude Haiku</span></div>
+            <div class="slot" id="slotOrb"><span><b>37%</b><br>answered by distmo</span></div>
+            <div class="slot" id="slotAsked"><span>the rest<br>to a person</span></div>
           </div>
         </div>
       </div>
 
-      <div class="act act-cost">
-        <div class="wrap act-split">
-          <div class="act-copy">
-            <h3 class="show-lg">What it costs depends on your volume.</h3>
-            <p class="sub">On a fully used GPU, distmo was 5 to 7 times cheaper than Haiku in the infrastructure test. For one client with its own GPU server, Haiku is still cheaper at 1 million requests a month.</p>
-            <p class="fine">Small clients will share a server. <span class="soon">Not built yet</span></p>
+      <div class="act act-rows">
+        <div class="wrap">
+          <div class="act-copy"><h3 class="show-lg">Bloomington, Indiana</h3></div>
+          <div class="act-visual">
+            <table class="rows" role="table" aria-label="Results on 2,977 Bloomington requests">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">2,977 requests, 54 categories</th><td class="bar-cell" role="cell" aria-hidden="true"></td><th scope="col" role="columnheader">Right</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><th scope="row" role="rowheader">Right category in its top 3 suggestions</th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar is-ours" style="--v:79%"></div></td><td role="cell"><b class="acc hot" data-v="79">79%</b></td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Exact category</th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar is-ours" style="--v:59%"></div></td><td role="cell"><b class="acc hot" data-v="59">59%</b></td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Exact category, simple word matching</th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar" style="--v:53%"></div></td><td role="cell"><b class="acc" data-v="53">53%</b></td></tr>
+              </tbody>
+            </table>
           </div>
-          <div class="act-visual versus" aria-hidden="true">
-            <div class="slot" id="slotOne"><span>1 Claude Haiku<br>request</span></div>
-            <div class="slot" id="slotSeven"><span><b>5 to 7</b> distmo requests<br>for the same money</span></div>
-          </div>
+          <div class="act-copy"><p class="verdict">Not good enough yet to answer requests on its own.</p></div>
         </div>
       </div>
 
       <div class="show-rail" role="group" aria-label="Jump to a result">
-        <button type="button">Accuracy</button>
+        <button type="button">Baton Rouge</button>
         <button type="button">When unsure</button>
-        <button type="button">Cost</button>
+        <button type="button">Bloomington</button>
       </div>
     </div>
   </section>
 
-  <!-- COST TABLES -->
-  <section class="numbers" id="costs" aria-label="Detailed costs">
+  <!-- RESULTS, continued: small teams, similar requests, and what this does not prove -->
+  <section class="section more" aria-label="More results">
     <div class="wrap">
-      <details class="fold">
-        <summary>See the detailed cost tables <i aria-hidden="true"></i></summary>
-        <div class="num-grid">
-          <div>
-            <table>
-              <caption>Apache Flex test: times cheaper than Claude Haiku, per request</caption>
-              <tbody>
-                <tr><th scope="row">Fully used GPU</th><td class="hot">564×</td></tr>
-                <tr><th scope="row">Own always-on server, 10M requests a month</th><td class="hot">11.9×</td></tr>
-                <tr><th scope="row">Own always-on server, 1M requests a month</th><td class="hot">1.2×</td></tr>
-              </tbody>
-            </table>
-            <p>Measured on the Apache Flex tickets, not the infrastructure test. On its own always-on server, 10× cheaper starts at about 8.4M requests a month. Small clients will share a server. <span class="soon">Not built yet</span></p>
-          </div>
-          <div>
-            <table>
-              <caption>Banking77 test: cost per 1,000 requests</caption>
-              <tbody>
-                <tr><th scope="row">Claude Haiku, few-shot</th><td>$0.0625</td></tr>
-                <tr><th scope="row">distmo, after simulated review</th><td class="hot">$0.0027</td></tr>
-              </tbody>
-            </table>
-            <p>Mean of 3 runs. The cost is 23× lower on a fully used GPU, including the 4.2% of requests still sent to the LLM. With a whole always-on GPU to itself, the LLM is 9× cheaper at 1M requests a month, about equal at 10M, and distmo is 7.4× lower at 100M.</p>
-          </div>
-        </div>
-      </details>
-    </div>
-  </section>
-
-  <!-- EARLIER TESTS: Flex, Hive, complaints, Banking77 -->
-  <section class="section earlier" id="earlier">
-    <div class="wrap">
-      <div class="sec-head">
-        <h2 class="h2" data-split>Earlier tests</h2>
-      </div>
-
       <div class="num-grid tests">
         <article data-reveal>
-          <h3>Apache Flex</h3>
-          <table>
-            <caption>5,827 software tickets, 190 team-specific categories</caption>
-            <thead><tr><th></th><th scope="col">distmo</th><th scope="col">Claude Haiku</th><th scope="col">Word count (TF-IDF)</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Accuracy</th><td class="hot">63.5%</td><td>55.7%</td><td>52.8%</td></tr>
-              <tr><th scope="row">Macro F1</th><td class="hot">58.3</td><td>54.8</td><td>42.9</td></tr>
-            </tbody>
-          </table>
-          <p class="key">These test tickets came from the same years as the training tickets.</p>
-          <p>When your categories change, the model needs retraining. On newer Jira issues accuracy fell to 20.7%, because 43.6% of them had a category that did not exist in training.</p>
-          <p>Neither our model nor its settings had seen these tickets. Macro F1 counts every category equally. Mean of 3 training runs; one LLM run. Claude Haiku 5.5 had one example per category. Public data, not customer data.</p>
-        </article>
-
-        <article data-reveal style="--d:.08s">
-          <h3>Consumer complaints</h3>
-          <table>
-            <caption>5,943 consumer complaints, 11 obvious categories</caption>
-            <thead><tr><th></th><th scope="col">distmo alone</th><th scope="col">Claude Haiku</th><th scope="col">distmo, 16% sent to Haiku</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Accuracy</th><td>–</td><td>84.1%</td><td class="hot">85.6%</td></tr>
-              <tr><th scope="row">Macro F1</th><td>64.0</td><td>71.1</td><td class="hot">70.6</td></tr>
-            </tbody>
-          </table>
-          <p class="key">Our model alone scored below Claude Haiku. Sending it only the 16% we were least sure about closed the gap.</p>
-          <p>70.6 vs 71.1 is a statistical tie. The mix is 5.3× cheaper than Claude Haiku on a fully used GPU, with the 16% sent to it included.</p>
-        </article>
-
-        <article data-reveal>
-          <h3>Apache Hive</h3>
-          <table>
-            <caption>Newer tickets only, without retraining</caption>
-            <thead><tr><th></th><th scope="col">distmo</th><th scope="col">Claude Haiku</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Accuracy</th><td class="hot">36.6%</td><td>42.4%</td></tr>
-            </tbody>
-          </table>
-          <p class="key">Tested only on newer tickets and without retraining, Claude Haiku was ahead: 42.4% vs 36.6%. After this test we changed the method: distmo now retrains on newer tickets and asks Haiku when it isn't sure. The main result above uses that method.</p>
-        </article>
-
-        <article data-reveal style="--d:.08s">
-          <h3>Banking77</h3>
-          <table>
-            <caption>Public banking questions, with a simulated review</caption>
-            <thead><tr><th></th><th scope="col">Claude Haiku, few-shot</th><th scope="col">distmo, before review</th><th scope="col">distmo, after simulated review</th></tr></thead>
-            <tbody>
-              <tr><th scope="row">Accuracy</th><td>82.6%</td><td>85.8%</td><td class="hot">89.0%</td></tr>
-            </tbody>
-          </table>
-          <p>Mean of 3 runs. Banking77 is banking questions, not property management tickets. Your pilot tests it on your own tickets.</p>
-        </article>
-      </div>
-
-      <div class="bento">
-        <article class="card card-queue" data-reveal data-spot data-scene="queue">
-          <div class="queue-head">
-            <h3 class="card-h">Banking77 review queue</h3>
-            <p class="queue-count"><b id="queueCount">304</b><span> of 500 fixed</span></p>
+          <h3>Small teams</h3>
+          <div class="ranges" aria-hidden="true">
+            <div class="range" style="--a:63;--b:74"><span>Exact category</span><b>63 to 74%</b><i></i></div>
+            <div class="range" style="--a:82;--b:93"><span>In its top 3</span><b>82 to 93%</b><i></i></div>
           </div>
-          <div class="queue-grid" id="queueGrid" aria-hidden="true"></div>
-          <p class="card-note">The queue picked the 500 tickets the model was least sure about. In a simulated review using the dataset's human labels, 304 of the 500 had wrong labels. Fixing them took the model from 85.8% to 89.0%.</p>
+          <p class="key">With only about 1,500 past requests, distmo picked the exact category for 63 to 74% of new requests, and had it in its top 3 for 82 to 93%, in six samples from the two cities. In 4 of the 6 it was useful as a helper. More history usually helps.</p>
+        </article>
+        <article data-reveal style="--d:.08s">
+          <h3>Similar past requests</h3>
+          <div class="ranges" aria-hidden="true">
+            <div class="range" style="--a:81;--b:83"><span>2 or 3 agreed</span><b>81 to 83%</b><i></i></div>
+            <div class="range is-low" style="--a:40;--b:45"><span>None agreed</span><b>40 to 45%</b><i></i></div>
+          </div>
+          <p class="key">When 2 or 3 similar past requests agreed with distmo, it was right 81 to 83% of the time. When none agreed, 40 to 45%. That is how your team can see when to look twice.</p>
         </article>
       </div>
+      <p class="demo-proof" data-reveal>A city's requests are close to a property manager's, but not the same. <span>A pilot on your own requests is the real test.</span></p>
+      <p class="more-link" data-reveal><a class="btn btn-ghost" href="all-tests.html">See all tests <span class="arrow">→</span></a></p>
+    </div>
+  </section>
 
-      <p class="fine" data-reveal>Software tickets: Apache Flex issues from <a href="https://zenodo.org/records/15719919">The Public Jira Dataset</a>, Montgomery et al., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We filtered the data. Consumer complaints: the Consumer Financial Protection Bureau (CFPB) complaint database. Public data, not customer data.</p>
+  <!-- COST: the words light up with scroll -->
+  <section class="statement" id="cost" data-scene="statement" aria-label="Cost">
+    <div class="wrap">
+      <p class="statement-text statement-long" id="statement">For small teams, cost is not the reason to choose distmo: AI models like Claude Haiku are already cheap per request. The reason is that it learns how your team sorts, shows why, and knows when to ask.</p>
     </div>
   </section>
 
@@ -334,12 +252,12 @@
             <li class="step is-on" data-step="0">
               <span class="step-bar"><i></i></span>
               <h3>Learn from your history</h3>
-              <p>We train on how your staff already routed requests. One shared base model, plus a tiny layer for each of your clients and their own categories.</p>
+              <p>We train a small AI model on your past requests and the category your team chose for each one.</p>
             </li>
             <li class="step" data-step="1">
               <span class="step-bar"><i></i></span>
-              <h3>Run in shadow mode <span class="soon">Not built yet</span></h3>
-              <p>distmo answers next to your LLM on live requests, in your own cloud if you want. You compare them before anything changes for your users.</p>
+              <h3>Run in shadow mode</h3>
+              <p>distmo runs next to your team. Its answers are only logged. You compare them before anything changes.</p>
             </li>
             <li class="step" data-step="2">
               <span class="step-bar"><i></i></span>
@@ -347,7 +265,7 @@
               <p>Unsure answers go into a short review file. Your staff's corrections are used to retrain the model.</p>
             </li>
           </ol>
-          <p class="early-note">distmo is early. Not built yet, in progress for the first pilots: shadow mode, API, shared serving, running in your own cloud. In testing: the personal-data tool.</p>
+          <p class="early-note">Built and tested on public data. No client has used it yet.</p>
         </div>
 
         <div class="stage window" id="stage" data-active="0" aria-hidden="true">
@@ -365,32 +283,56 @@
           <!-- scene 1: two lanes, same tickets -->
           <div class="scene scene-1">
             <div class="lanes" id="lanes">
-              <div class="lane"><span class="lane-name"><i class="sw sw-g"></i>Your LLM, serving users</span><div class="lane-track" id="laneLlm"></div></div>
-              <div class="lane"><span class="lane-name"><i class="sw sw-a"></i>distmo, in shadow (not built yet)</span><div class="lane-track" id="laneModel"></div></div>
+              <div class="lane"><span class="lane-name"><i class="sw sw-g"></i>Your team, sorting as today</span><div class="lane-track" id="laneLlm"></div></div>
+              <div class="lane"><span class="lane-name"><i class="sw sw-a"></i>distmo, only logged</span><div class="lane-track" id="laneModel"></div></div>
             </div>
-            <p class="lane-note">Same live requests. Your users only ever see the LLM's answer until you switch.</p>
+            <p class="lane-note">Same requests. Only your team's choice counts until you switch.</p>
           </div>
-          <!-- scene 2: accuracy climbs with corrections -->
+          <!-- scene 2: staff correct the unsure answers -->
           <div class="scene scene-2">
-            <svg class="chart" viewBox="0 0 400 240" id="chart">
-              <text class="ch-ax" x="40" y="20">Banking77, earlier test</text>
-              <line class="ch-grid" x1="40" y1="40" x2="380" y2="40"/>
-              <line class="ch-grid" x1="40" y1="120" x2="380" y2="120"/>
-              <line class="ch-grid" x1="40" y1="200" x2="380" y2="200"/>
-              <text class="ch-ax" x="32" y="44" text-anchor="end">90%</text>
-              <text class="ch-ax" x="32" y="124" text-anchor="end">85%</text>
-              <text class="ch-ax" x="32" y="204" text-anchor="end">80%</text>
-              <line class="ch-llm" x1="40" y1="157.8" x2="380" y2="157.8"/>
-              <text class="ch-lab dim" x="380" y="176" text-anchor="end">LLM 82.6%</text>
-              <path class="ch-line" d="M80 108 L340 56.3"/>
-              <circle class="ch-pt" cx="80" cy="108" r="6"/>
-              <circle class="ch-pt hot" cx="340" cy="56.3" r="7"/>
-              <text class="ch-lab" x="80" y="92" text-anchor="middle">85.8%</text>
-              <text class="ch-lab hot" x="340" y="38" text-anchor="middle">89.0%</text>
-              <text class="ch-ax" x="80" y="226" text-anchor="middle">before review</text>
-              <text class="ch-ax" x="340" y="226" text-anchor="middle">after simulated review</text>
-            </svg>
+            <div class="review">
+              <p class="review-head">Review file, invented examples</p>
+              <ul>
+                <li><span>Who approves my patio renovation plan?</span><s>Maintenance</s><b>HOA board</b></li>
+                <li><span>Refund for cancelled stay</span><s>Guest services</s><b>Billing</b></li>
+                <li><span>Need parking pass for guest</span><s>Amenities</s><b>Access &amp; keys</b></li>
+              </ul>
+              <p class="review-foot">Your staff's corrections train the next version.</p>
+            </div>
           </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATUS -->
+  <section class="section today" id="today">
+    <div class="wrap">
+      <div class="sec-head">
+        <h2 class="h2" data-split>What exists today</h2>
+      </div>
+      <div class="cta-cols">
+        <div data-reveal><h3>Built</h3>
+          <ul>
+            <li>Training on your past requests</li>
+            <li>The client report</li>
+            <li>Similar past requests</li>
+            <li>Retraining from corrections</li>
+            <li>Shadow mode: runs next to your team, its answers are only logged</li>
+          </ul>
+          <p class="dim">Built and tested on public data. No client has used it yet.</p>
+        </div>
+        <div data-reveal style="--d:.08s"><h3>Built</h3>
+          <ul><li>Removal of names and contact details on your own computer</li></ul>
+          <p class="dim">It misses some, so you check a sample before anything is sent.</p>
+        </div>
+        <div data-reveal style="--d:.16s"><h3 class="dim">Not built yet</h3>
+          <ul class="is-off">
+            <li>API</li>
+            <li>Live connection to your software</li>
+            <li>Shared servers</li>
+            <li>Running in your own cloud</li>
+          </ul>
         </div>
       </div>
     </div>
@@ -402,7 +344,7 @@
       <div class="sec-head">
         <p class="kicker" data-reveal>What the pilot needs</p>
         <h2 class="h2" data-split>One file of past requests. Three columns.</h2>
-        <p class="sub" data-reveal>Ideally 5,000 or more past requests with the category or person your staff chose. We can start with fewer. No outside AI service is used on your data without your written OK.</p>
+        <p class="sub" data-reveal>An export of past requests with the category your team chose. 5,000 or more is best. With 1,500 we can give a first answer. No outside AI service is used on your data without your written OK.</p>
       </div>
 
       <div class="pilot-grid">
@@ -422,22 +364,11 @@
     </div>
   </section>
 
-  <!-- PRINCIPLES -->
-  <section class="section principles" id="measure">
-    <div class="wrap">
-      <div class="sec-head">
-        <p class="kicker" data-reveal>How we measure</p>
-        <h2 class="h2" data-split>Numbers you can check, not numbers that look good.</h2>
-      </div>
-      <div class="tiles" id="tiles"></div>
-    </div>
-  </section>
-
   <!-- INDUSTRIES -->
   <section class="industries" aria-label="Who we start with">
     <p class="kicker wrap">Starting with</p>
     <div class="mega" data-marquee="1" data-mega></div>
-    <p class="sub wrap">Any software that sorts requests into teams or categories is a fit.</p>
+    <p class="sub wrap">And the companies that make software for them.</p>
   </section>
 
   <!-- FOUNDER -->
@@ -460,17 +391,17 @@
     <div class="cta-grid-bg" aria-hidden="true"></div>
     <div class="wrap">
       <p class="kicker" data-reveal>Free pilot, about 4 weeks, from agreeing on categories to your report</p>
-      <h2 class="h-cta" data-split>See it on your own tickets before you decide anything.</h2>
+      <h2 class="h-cta" data-split>See it on your own requests before you decide anything.</h2>
       <div class="cta-row" data-reveal>
         <a class="btn btn-white btn-lg" href="mailto:ajdanbliev@gmail.com?subject=distmo%20pilot" data-magnetic>Get a free pilot <span class="arrow">→</span></a>
         <button class="btn btn-ghost btn-lg" id="copyMail" type="button">Copy email <span class="mono" id="mailText">ajdanbliev@gmail.com</span></button>
       </div>
       <div class="cta-cols">
         <div data-reveal><h3>You send</h3><p>An export of past requests with the date and the category or person your staff chose. Excel or CSV is fine.</p></div>
-        <div data-reveal style="--d:.08s"><h3>You get</h3><p>A report on held-out tickets comparing your current setup, a simple baseline and the small model, on accuracy and cost.</p></div>
+        <div data-reveal style="--d:.08s"><h3>You get</h3><p>A report on requests the model never saw. It compares your current setup, simple word matching and distmo, on accuracy and cost.</p></div>
         <div data-reveal style="--d:.16s"><h3>Your data</h3>
           <p>Names and contact details are removed on your computer before sending. Used only for the pilot. Pilot data is deleted within 14 days of your report.</p>
-          <p>Personal-data removal <span class="soon">In testing</span><br>A tool that runs on your computer and replaces names, emails, phone numbers and addresses before you send anything. It does not catch everything, so you check a sample first.</p>
+          <p>Personal-data removal <span class="soon">Built</span><br>A tool that runs on your computer and replaces names, emails, phone numbers and addresses before you send anything. It misses some, so you check a sample before anything is sent.</p>
           <p>Processing in your own cloud <span class="soon">Not built yet</span></p>
         </div>
       </div>
@@ -484,10 +415,12 @@
 
 <footer class="foot">
   <div class="wrap foot-row">
-    <span>distmo · small models for vertical software</span>
-    <span>ajdanbliev@gmail.com</span>
+    <span>distmo</span>
+    <a href="mailto:ajdanbliev@gmail.com?subject=distmo%20pilot" class="ul">ajdanbliev@gmail.com</a>
     <a href="https://x.com/distmoai" class="ul">Building in public on X: @distmoai</a>
+    <a href="all-tests.html" class="ul">All tests</a>
   </div>
+  <div class="wrap"><p class="fine credits">Data: City of Baton Rouge open data (public domain) and City of Bloomington open data (PDDL). distmo is not connected with either city.<br>Software tickets: Apache Flex issues from <a href="https://zenodo.org/records/15719919">The Public Jira Dataset</a>, Montgomery et al., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We filtered the data. Consumer complaints: the Consumer Financial Protection Bureau (CFPB) complaint database. Public data, not customer data.</p></div>
   <div class="foot-word" data-scene="footword" aria-hidden="true"><span>d</span><span>i</span><span>s</span><span>t</span><span>m</span><span>o</span></div>
 </footer>
 

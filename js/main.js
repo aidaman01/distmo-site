@@ -135,7 +135,7 @@
     if (canvas) window.Hero.init(canvas);
     window.Demo.init();
     window.Scenes.init();
-    window.Tickets.init();
+    if (window.Tickets) window.Tickets.init();   // only on the main page
 
     window.FX.initReveal();
     document.documentElement.classList.add('booted');

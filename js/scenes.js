@@ -7,6 +7,8 @@
   const QUEUE_FIXED = 304;
   const QUEUE_MS = 1300;
   const STEP_COUNT = 3;
+  const HERO_PINNED_FROM = 1.3;          // hero height in screens; below this it scrolls normally (site.css)
+  const HERO_LOOSE_SPAN = 0.5;           // then the orb forms over the first half of the hero
   const $ = (id) => document.getElementById(id);
 
   /* Deterministic shuffle so the same 304 cells light up on every visit. */
@@ -68,7 +70,7 @@
       const count = Math.max(2, Math.min(4, Math.floor(width / CHIP_SPACE_PX)));
       const gap = LANE_SECONDS / count;
       const chips = (isModel) => all.slice(0, count).map((it, i) =>
-        `<span class="chip" style="--dl:${(i * gap).toFixed(2)}s">${esc(it.tag)} ${isModel ? '<b>\u2713 same</b>' : '<b class="g">served</b>'}</span>`
+        `<span class="chip" style="--dl:${(i * gap).toFixed(2)}s">${esc(it.tag)} ${isModel ? '<b>logged</b>' : '<b class="g">chosen</b>'}</span>`
       ).join('');
       llm.innerHTML = chips(false);
       model.innerHTML = chips(true);
@@ -79,6 +81,12 @@
   }
 
   /* ---------- per-frame updates ---------- */
+  function heroProgress(hero) {
+    const r = hero.getBoundingClientRect();
+    if (r.height >= window.innerHeight * HERO_PINNED_FROM) return pinProgress(hero);
+    return clamp(-r.top / (r.height * HERO_LOOSE_SPAN), 0, 1);
+  }
+
   function updateStatement(words, section) {
     if (!words.length || !section) return;
     const p = clamp((pinProgress(section) - 0.05) / 0.75, 0, 1);
@@ -152,7 +160,7 @@
     let queued = false;
     const update = () => {
       queued = false;
-      if (hero) window.Hero.setProgress(pinProgress(hero));
+      if (hero) window.Hero.setProgress(heroProgress(hero));
       updateStatement(words, statement);
       updateHow(how, stage, steps);
       if (footWord) {

@@ -1,5 +1,6 @@
-/* Results show: the 2,000 infrastructure test tickets, one dot each, tell the results as you scroll.
-   Act 0 a cloud, act 1 four table rows (accuracy), act 2 two orbs (asking the LLM), act 3 eight discs (cost).
+/* Results show: every dot is one real test request. The dots tell the results as you scroll.
+   Act 0 a cloud, act 1 the Baton Rouge rows, act 2 two orbs (answered, or passed to a person),
+   act 3 the Bloomington rows.
    The text lives in the HTML; this file moves the dots and picks which act is on. Exposed as window.Tickets.
 
    Dots ease toward targets on their own clock, so a fast scroll never leaves a result half drawn.
@@ -9,24 +10,20 @@
   'use strict';
   const { clamp, reduced, pinProgress, playFor } = window.FX;
 
-  const TICKETS = 2000;
-  const ROWS = 4;                        // one table row per model, each ticket once per row
-  const DOTS = TICKETS * ROWS;
-  const ASKED = 250;                     // 12.5% of the tickets, 1 in 8, go to Claude Haiku
-  const ANSWERED = TICKETS - ASKED;
-  const FLOW = 36;                       // dots travelling from distmo to the LLM
-  const DISCS = 7, SURE_DISCS = 5;       // "5 to 7 times cheaper": five bright discs, two dim ones
-  const DISC_DOTS = ANSWERED / DISCS;    // 250, so the grey disc is the same size
-  const DISC_GAP = 0.9;                  // disc size inside its hexagon cell
+  const BATON = 2881, BLOOM = 2977;      // test requests per city; each table row shows every one of them
+  const PER_ROW = [0, BATON, 0, BLOOM];  // dots in one table row, per act
+  const DOTS = BATON * 4;                // the most any act needs: four Baton Rouge rows
+  const ANSWERED = Math.round(BATON * 0.37), PASSED = BATON - ANSWERED;
+  const FLOW = 36;                       // dots travelling from distmo to a person
 
   /* Share of the pinned scroll at which each act begins. */
-  const ACT_STARTS = [0, 0.14, 0.46, 0.74];
+  const ACT_STARTS = [0, 0.16, 0.44, 0.7];
   const JUMP_INSET = 0.03;               // land a little inside an act when jumping to it
 
   const RACE_MS = 1300, RACE_HOLD = 0.2; // the first fifth lets the rows form before they light up
   const DPR_MAX = 2;
   const NARROW = 900;                    // same breakpoint as results.css
-  const MIN_LIVE_HEIGHT = 500, MIN_LIVE_HEIGHT_NARROW = 610;
+  const MIN_LIVE_HEIGHT = 580, MIN_LIVE_HEIGHT_NARROW = 610;
   const SCATTER_TRIES = 40;              // stop looking for a free spot when the text fills the screen
   const SLOW_FRAME_MS = 40, SAMPLE_FRAMES = 50; // above 33 ms, so a phone saving power at 30 fps is not "slow"
   const CLOUD_PAD = 34, CLOUD_FADE = 1.1; // room around the cloud's text, and how fast the cloud thins out
@@ -42,7 +39,7 @@
   const $ = (id) => document.getElementById(id);
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
 
-  let section, stage, canvas, ctx, acts, rail, bars, scores, topScore;
+  let section, stage, canvas, ctx, acts, rail, groups;
   let W = 0, H = 0, L = null, dprCap = DPR_MAX;
   let act = 0;
   let race = 1, endRace = () => {};      // 1 = final numbers; below 1 only while the race runs
@@ -54,10 +51,10 @@
   const floats = () => new Float32Array(DOTS);
   const x = floats(), y = floats(), s = floats();        // now
   const tx = floats(), ty = floats(), ts = floats();     // target
-  const homeX = new Float32Array(TICKETS), homeY = new Float32Array(TICKETS); // resting place in the cloud
+  const homeX = new Float32Array(BATON), homeY = new Float32Array(BATON); // resting place in the cloud
   const rate = floats(), tone = new Uint8Array(DOTS);
-  const ra = Float32Array.from({ length: TICKETS }, Math.random);
-  const rb = Float32Array.from({ length: TICKETS }, Math.random);
+  const ra = Float32Array.from({ length: BLOOM }, Math.random);
+  const rb = Float32Array.from({ length: BLOOM }, Math.random);
 
   /* ---------- layout: read the empty slots the CSS lays out ---------- */
   function measure() {
@@ -80,14 +77,7 @@
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     scatterCloud(box(acts[0]), box(acts[0].querySelector('.act-text')));
-    const one = box($('slotOne')), seven = round($('slotSeven'));
-    L = {
-      rows: bars.map(box),
-      orb: round($('slotOrb')), asked: round($('slotAsked')),
-      one, seven, disc: Math.min(seven.r / 3, one.w / 2) * DISC_GAP
-    };
-    hang($('slotOne'), L.disc);
-    hang($('slotSeven'), seven.r * 0.9);   // the six outer discs stop a little inside the circle
+    L = { rows: groups.map((g) => g.bars.map(box)), orb: round($('slotOrb')), asked: round($('slotAsked')) };
   }
 
   /* Scatter every ticket inside the screen, densest around the text but never on it. */
@@ -104,32 +94,33 @@
       }
       return spot;
     };
-    for (let i = 0; i < TICKETS; i++) [homeX[i], homeY[i]] = outside();
+    for (let i = 0; i < BATON; i++) [homeX[i], homeY[i]] = outside();
   }
 
   /* ---------- targets for each act ---------- */
   const shrinkFrom = (i) => ts.fill(0, i);
 
   function aimCloud(time) {
-    shrinkFrom(TICKETS);
+    shrinkFrom(BATON);
     for (let i = 0; i < DOTS; i++) {
-      const k = i % TICKETS, phase = ra[k] * Math.PI * 2;
+      const k = i % BATON, phase = ra[k] * Math.PI * 2;
       tx[i] = homeX[k] + Math.cos(time * 0.4 + phase) * SWAY_PX;
       ty[i] = homeY[k] + Math.sin(time * 0.3 + phase) * SWAY_PX;
-      if (i < TICKETS) ts[i] = 1.6 + ra[(k * 7) % TICKETS] * 2.2;
+      if (i < BATON) ts[i] = 1.6 + ra[(k * 7) % BATON] * 2.2;
       tone[i] = k % 3 ? GREY_LOW : GREY;
       rate[i] = 2 + rb[k] * 3;
     }
   }
 
-  /* One table row: 2,000 dots filled from the left, lit up to the share the model got right. */
-  function aimRow(b, from, share, lit) {
-    const down = Math.max(1, Math.round(Math.sqrt(TICKETS * b.h / b.w)));
-    const across = Math.ceil(TICKETS / down);
+  /* One table row: one dot per request, filled from the left and lit up to the share that was right. */
+  function aimRow(b, from, count, m, top) {
+    const down = Math.max(1, Math.round(Math.sqrt(count * b.h / b.w)));
+    const across = Math.ceil(count / down);
     const cw = b.w / across, ch = b.h / down;
     const size = Math.min(cw, ch) * 0.68;
-    const on = Math.round(Math.min(share, race * topScore) * TICKETS);
-    for (let i = 0; i < TICKETS; i++) {
+    const lit = m.ours ? ORANGE : GREY;
+    const on = Math.round(Math.min(m.share, race * top) * count);
+    for (let i = 0; i < count; i++) {
       const j = from + i, col = Math.floor(i / down);
       tx[j] = b.x + (col + 0.5) * cw;
       ty[j] = b.y + ((i % down) + 0.5) * ch;
@@ -139,27 +130,10 @@
     }
   }
 
-  function aimDisc(cx, cy, from, color, time) {
-    const c = L.disc / Math.sqrt(DISC_DOTS), size = c * 1.3;
-    for (let i = 0; i < DISC_DOTS; i++) {
-      const j = from + i, d = c * Math.sqrt(i + 0.5), a = i * GOLDEN + time * 0.1;
-      tx[j] = cx + Math.cos(a) * d;
-      ty[j] = cy + Math.sin(a) * d;
-      ts[j] = size;
-      tone[j] = color;
-      rate[j] = 3.5 + ra[i] * 3;
-    }
-  }
-
-  /* Each disc is one request: a grey one for Claude Haiku, and one orange disc with six around it for distmo. */
-  function aimCost(time) {
-    const b = L.seven, step = (L.disc / DISC_GAP) * 2;
-    shrinkFrom(TICKETS);
-    for (let k = 0; k < DISCS; k++) {
-      const a = Math.PI + (k * Math.PI) / 3, d = k ? step : 0;
-      aimDisc(b.cx + Math.cos(a) * d, b.cy + Math.sin(a) * d, k * DISC_DOTS, k < SURE_DISCS ? ORANGE : ORANGE_LOW, time);
-    }
-    aimDisc(L.one.cx, L.one.cy, ANSWERED, GREY, time);
+  function aimRows(which) {
+    const g = groups[which], count = PER_ROW[which];
+    shrinkFrom(count * g.scores.length);
+    g.scores.forEach((m, i) => aimRow(L.rows[which][i], i * count, count, m, g.top));
   }
 
   function aimSphere(b, from, count, time, low, high) {
@@ -181,12 +155,12 @@
 
   function aimAsk(time) {
     const a = L.orb, b = L.asked;
-    shrinkFrom(TICKETS);
+    shrinkFrom(BATON);
     aimSphere(a, 0, ANSWERED, time, ORANGE_LOW, ORANGE);
-    aimSphere(b, ANSWERED, ASKED, -time, GREY_LOW, GREY);
+    aimSphere(b, ANSWERED, PASSED, -time, GREY_LOW, GREY);
     const lift = a.r * 0.6;
     for (let k = 0; k < FLOW; k++) {
-      const i = TICKETS + k;
+      const i = BATON + k;
       const u = (time * 0.22 + k / FLOW) % 1, arc = Math.sin(u * Math.PI);
       tx[i] = a.cx + (b.cx - a.cx) * u + arc * lift * (ra[k] - 0.5);
       ty[i] = a.cy + (b.cy - a.cy) * u - arc * lift * rb[k];
@@ -198,9 +172,8 @@
 
   function aim(which, time) {
     if (which === 0) aimCloud(time);
-    else if (which === 1) scores.forEach((m, i) => aimRow(L.rows[i], i * TICKETS, m.share, m.ours ? ORANGE : GREY));
     else if (which === 2) aimAsk(time);
-    else aimCost(time);
+    else aimRows(which);
   }
 
   /* ---------- moving and drawing ---------- */
@@ -238,18 +211,18 @@
   /* ---------- numbers that follow the dots ---------- */
   function setText(el, text) { if (el.textContent !== text) el.textContent = text; }
 
-  function writeNumbers() {
-    const v = race * topScore * 100;
-    scores.forEach((m) => setText(m.el, `${Math.min(v, m.share * 100).toFixed(1)}%`));
+  function writeNumbers(g) {
+    g.scores.forEach((m) => setText(m.el, `${Math.round(Math.min(race * g.top, m.share) * 100)}%`));
   }
 
-  /* The race plays each time you scroll down into the table. FX.playFor ends it on time whatever happens. */
+  /* The race plays each time you scroll down into a table. FX.playFor ends it on time whatever happens. */
   function onActChange(before) {
     endRace();
-    if (act !== 1 || before !== 0) return;
+    const g = groups[act];
+    if (!g.scores.length || before !== act - 1) return;
     endRace = playFor(RACE_MS, (k) => {
       race = easeOut(clamp((k - RACE_HOLD) / (1 - RACE_HOLD), 0, 1));
-      writeNumbers();
+      writeNumbers(g);
     });
   }
 
@@ -311,7 +284,6 @@
     measure();
     ctx.clearRect(0, 0, W, H);
     acts.forEach((_, i) => { ts.fill(0); aim(i, 0); jumpToTargets(); drawDots(); });
-    writeNumbers();
   }
 
   /* Is there room to pin? Uses the height with the phone's address bar showing (.show-ruler is 100svh),
@@ -368,9 +340,10 @@
     ctx = canvas.getContext('2d');
     if (!ctx) return;
     acts = Array.from(section.querySelectorAll('.act'));
-    bars = Array.from(section.querySelectorAll('.bar'));
-    scores = Array.from(section.querySelectorAll('.acc'), (el) => ({ el, share: Number(el.dataset.v) / 100, ours: el.classList.contains('hot') }));
-    topScore = Math.max(...scores.map((m) => m.share));
+    groups = acts.map((el) => {
+      const scores = Array.from(el.querySelectorAll('.acc'), (n) => ({ el: n, share: Number(n.dataset.v) / 100, ours: n.classList.contains('hot') }));
+      return { scores, bars: Array.from(el.querySelectorAll('.bar')), top: Math.max(0, ...scores.map((m) => m.share)) };
+    });
     rail = Array.from(section.querySelectorAll('.show-rail button'));
 
     setMode();

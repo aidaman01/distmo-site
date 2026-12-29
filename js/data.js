@@ -1,6 +1,11 @@
 /* Static content for the page. All tickets and CSV rows are made-up samples, not customer data.
    conf only sets the width of each row's confidence bar; no number is shown. */
 window.DISTMO = Object.freeze({
+  /* The demo video. Put the files in video/ and replace null with, for example:
+     { src: 'video/demo.mp4', poster: 'video/demo.jpg', title: 'distmo demo, 60 seconds', captions: 'video/demo.vtt' }
+     captions is optional. While this is null, the page shows nothing. */
+  demoVideo: null,
+
   tickets: [
     { text: 'Water leaking through the ceiling in 3C', tag: 'Maintenance · urgent', conf: 0.97, a: 'ceiling leak, unit 2A', b: 'water dripping from light fixture' },
     { text: 'Can we check in two hours early on Friday?', tag: 'Guest services', conf: 0.94, a: 'early check-in possible?', b: 'arriving at 1pm instead of 3' },
@@ -38,5 +43,5 @@ window.DISTMO = Object.freeze({
     { title: '3 runs, real spread', body: 'Accuracy and macro F1 as mean and range. Differences inside the range are called ties.',
       svg: '<path d="M6 28h46"/><path class="a mv" d="M18 18v20M30 14v28M42 20v16"/><circle cx="18" cy="28" r="2.5"/><circle cx="30" cy="28" r="2.5"/><circle cx="42" cy="28" r="2.5"/>' }
   ],
-  industries: ['Property management software', 'HOA software', 'Short-term rental software']
+  industries: ['Property management', 'HOA', 'Short-term rentals']
 });

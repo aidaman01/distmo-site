@@ -1,4 +1,4 @@
-/* Hero canvas: a wide, slow galaxy of particles (the general LLM) that distills
+/* Hero canvas: a wide, slow galaxy of particles (your past requests) that condenses
    into a small, dense, spinning orb (distmo) as the hero scrolls. Exposed as window.Hero.
 
    Performance: particle count is capped, the loop pauses when the hero is off screen or

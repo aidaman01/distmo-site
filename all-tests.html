@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>All tests | distmo</title>
+<meta name="description" content="Older distmo tests on public data: Apache, Banking77 and consumer complaints, with tables, costs and notes. Includes the tests where distmo was worse.">
+<link rel="canonical" href="https://distmo-site.vercel.app/all-tests.html">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon-32.png" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<meta name="theme-color" content="#0b0b0b">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="distmo">
+<meta property="og:url" content="https://distmo-site.vercel.app/all-tests.html">
+<meta property="og:title" content="All tests | distmo">
+<meta property="og:description" content="Older distmo tests on public data: Apache, Banking77 and consumer complaints, with tables, costs and notes. Includes the tests where distmo was worse.">
+<meta property="og:image" content="https://distmo-site.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="distmo sorts requests the way your team does.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:site" content="@distmoai">
+<meta name="twitter:title" content="All tests | distmo">
+<meta name="twitter:description" content="Older distmo tests on public data: Apache, Banking77 and consumer complaints, with tables, costs and notes. Includes the tests where distmo was worse.">
+<meta name="twitter:image" content="https://distmo-site.vercel.app/og.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..700&family=Geist+Mono:wght@400;500&display=swap">
+<link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/results.css">
+<script>
+  /* Reveal start states only apply with JS; if the scripts never boot, show everything. */
+  document.documentElement.classList.add('js');
+  setTimeout(function () { var r = document.documentElement; if (!r.classList.contains('booted')) r.classList.remove('js'); }, 2500);
+</script>
+</head>
+<body>
+
+<div class="progress" id="progress" aria-hidden="true"></div>
+
+<header class="nav" id="nav">
+  <a class="brand" href="/" aria-label="distmo home"><i class="brand-dot"></i>distmo</a>
+  <nav class="nav-links" aria-label="Sections">
+    <a href="/#demo">Demo</a>
+    <a href="/#results">Results</a>
+    <a href="/#how">How it works</a>
+    <a href="/#pilot">Pilot</a>
+    <a href="all-tests.html" aria-current="page">All tests</a>
+  </nav>
+  <a class="btn btn-white btn-sm" href="/#cta" data-magnetic>Get a free pilot</a>
+</header>
+
+<main id="top">
+  <section class="section page-top">
+    <div class="wrap">
+      <h1 class="h2">All tests</h1>
+      <p class="sub">These are our older tests, on public data. They include the ones where distmo was worse. The newest tests, on requests from Baton Rouge and Bloomington, are on the <a class="link" href="/#results">main page</a>.</p>
+    </div>
+  </section>
+
+  <!-- APACHE INFRASTRUCTURE -->
+  <section class="section earlier" id="infrastructure">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker">The main result of these older tests</p>
+        <h2 class="h2">Apache infrastructure help desk</h2>
+        <p class="sub">As good as Claude Haiku on newer tickets, while sending it only 1 in 8. Tested on the newest 2,000 tickets from Apache's infrastructure help desk, after training only on older ones. Public data, not a customer.</p>
+      </div>
+      <table class="rows plain" role="table" aria-label="Accuracy and macro F1 on the newest 2,000 infrastructure tickets">
+              <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Newest 2,000 tickets</th><td class="bar-cell" role="cell" aria-hidden="true"></td><th scope="col" role="columnheader">Accuracy</th><th scope="col" role="columnheader">Macro F1</th></tr></thead>
+              <tbody role="rowgroup">
+                <tr role="row"><th scope="row" role="rowheader">distmo, asking Haiku when unsure <span>(12.5% of tickets)</span></th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar is-ours" style="--v:74.9%"></div></td><td role="cell"><b class="acc hot" data-v="74.9">74.9%</b></td><td role="cell" class="f1">55.3</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Claude Haiku, shown 8 similar past tickets</th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar" style="--v:75.0%"></div></td><td role="cell"><b class="acc" data-v="75.0">75.0%</b></td><td role="cell" class="f1">54.3</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">Claude Haiku, with regular prompt updates</th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar" style="--v:71.0%"></div></td><td role="cell"><b class="acc" data-v="71.0">71.0%</b></td><td role="cell" class="f1">52.0</td></tr>
+                <tr role="row"><th scope="row" role="rowheader">distmo alone</th><td class="bar-cell" role="cell" aria-hidden="true"><div class="bar is-ours" style="--v:72.7%"></div></td><td role="cell"><b class="acc hot" data-v="72.7">72.7%</b></td><td role="cell" class="f1">50.0</td></tr>
+              </tbody>
+      </table>
+      <p class="fine wide">distmo is the average of 3 training runs; Haiku ran once. The small differences between the top two are a statistical tie. On a second project, Apache Arrow, distmo reached 95.8%, but that one is easy: 86% of its ticket titles name the right category.</p>
+      <div class="num-grid tests after">
+        <article><h3>Similar past tickets</h3><p class="key">In our infrastructure test, distmo was right <b>87%</b> of the time when 2 or 3 similar requests agreed with it, and <b>48%</b> when none did. So your team can see which answers to check.</p></article>
+        <article><h3>Cost</h3><p class="key">On a fully used GPU, distmo was 5 to 7 times cheaper than Haiku in the infrastructure test. For one client with its own GPU server, Haiku is still cheaper at 1 million requests a month.</p><p>Small clients will share a server. <span class="soon">Not built yet</span></p></article>
+      </div>
+    </div>
+  </section>
+
+  <!-- FLEX, COMPLAINTS, HIVE, BANKING77 -->
+  <section class="section earlier" id="earlier">
+    <div class="wrap">
+      <div class="num-grid tests">
+        <article data-reveal>
+          <h3>Apache Flex</h3>
+          <table>
+            <caption>5,827 software tickets, 190 team-specific categories</caption>
+            <thead><tr><th></th><th scope="col">distmo</th><th scope="col">Claude Haiku</th><th scope="col">Word count (TF-IDF)</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Accuracy</th><td class="hot">63.5%</td><td>55.7%</td><td>52.8%</td></tr>
+              <tr><th scope="row">Macro F1</th><td class="hot">58.3</td><td>54.8</td><td>42.9</td></tr>
+            </tbody>
+          </table>
+          <p class="key">These test tickets came from the same years as the training tickets.</p>
+          <p>When your categories change, the model needs retraining. On newer Jira issues accuracy fell to 20.7%, because 43.6% of them had a category that did not exist in training.</p>
+          <p>Neither our model nor its settings had seen these tickets. Macro F1 counts every category equally. Mean of 3 training runs; one LLM run. Claude Haiku 5.5 had one example per category. Public data, not customer data.</p>
+        </article>
+
+        <article data-reveal style="--d:.08s">
+          <h3>Consumer complaints</h3>
+          <table>
+            <caption>5,943 consumer complaints, 11 obvious categories</caption>
+            <thead><tr><th></th><th scope="col">distmo alone</th><th scope="col">Claude Haiku</th><th scope="col">distmo, 16% sent to Haiku</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Accuracy</th><td>–</td><td>84.1%</td><td class="hot">85.6%</td></tr>
+              <tr><th scope="row">Macro F1</th><td>64.0</td><td>71.1</td><td class="hot">70.6</td></tr>
+            </tbody>
+          </table>
+          <p class="key">Our model alone scored below Claude Haiku. Sending it only the 16% we were least sure about closed the gap.</p>
+          <p>70.6 vs 71.1 is a statistical tie. The mix is 5.3× cheaper than Claude Haiku on a fully used GPU, with the 16% sent to it included.</p>
+        </article>
+
+        <article data-reveal>
+          <h3>Apache Hive</h3>
+          <table>
+            <caption>Newer tickets only, without retraining</caption>
+            <thead><tr><th></th><th scope="col">distmo</th><th scope="col">Claude Haiku</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Accuracy</th><td class="hot">36.6%</td><td>42.4%</td></tr>
+            </tbody>
+          </table>
+          <p class="key">Tested only on newer tickets and without retraining, Claude Haiku was ahead: 42.4% vs 36.6%. After this test we changed the method: distmo now retrains on newer tickets and asks Haiku when it isn't sure. The main result above uses that method.</p>
+        </article>
+
+        <article data-reveal style="--d:.08s">
+          <h3>Banking77</h3>
+          <table>
+            <caption>Public banking questions, with a simulated review</caption>
+            <thead><tr><th></th><th scope="col">Claude Haiku, few-shot</th><th scope="col">distmo, before review</th><th scope="col">distmo, after simulated review</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Accuracy</th><td>82.6%</td><td>85.8%</td><td class="hot">89.0%</td></tr>
+            </tbody>
+          </table>
+          <p>Mean of 3 runs. Banking77 is banking questions, not property management tickets. Your pilot tests it on your own tickets.</p>
+        </article>
+      </div>
+
+      <div class="bento">
+        <article class="card card-queue" data-reveal data-spot data-scene="queue">
+          <div class="queue-head">
+            <h3 class="card-h">Banking77 review queue</h3>
+            <p class="queue-count"><b id="queueCount">304</b><span> of 500 fixed</span></p>
+          </div>
+          <div class="queue-grid" id="queueGrid" aria-hidden="true"></div>
+          <p class="card-note">The queue picked the 500 tickets the model was least sure about. In a simulated review using the dataset's human labels, 304 of the 500 had wrong labels. Fixing them took the model from 85.8% to 89.0%.</p>
+        </article>
+        <article class="card card-chart" data-reveal>
+          <h3 class="card-h">Banking77, before and after review</h3>
+          <svg class="chart" viewBox="0 0 400 240" id="chart">
+              <text class="ch-ax" x="40" y="20">Banking77, earlier test</text>
+              <line class="ch-grid" x1="40" y1="40" x2="380" y2="40"/>
+              <line class="ch-grid" x1="40" y1="120" x2="380" y2="120"/>
+              <line class="ch-grid" x1="40" y1="200" x2="380" y2="200"/>
+              <text class="ch-ax" x="32" y="44" text-anchor="end">90%</text>
+              <text class="ch-ax" x="32" y="124" text-anchor="end">85%</text>
+              <text class="ch-ax" x="32" y="204" text-anchor="end">80%</text>
+              <line class="ch-llm" x1="40" y1="157.8" x2="380" y2="157.8"/>
+              <text class="ch-lab dim" x="380" y="176" text-anchor="end">LLM 82.6%</text>
+              <path class="ch-line" d="M80 108 L340 56.3"/>
+              <circle class="ch-pt" cx="80" cy="108" r="6"/>
+              <circle class="ch-pt hot" cx="340" cy="56.3" r="7"/>
+              <text class="ch-lab" x="80" y="92" text-anchor="middle">85.8%</text>
+              <text class="ch-lab hot" x="340" y="38" text-anchor="middle">89.0%</text>
+              <text class="ch-ax" x="80" y="226" text-anchor="middle">before review</text>
+              <text class="ch-ax" x="340" y="226" text-anchor="middle">after simulated review</text>
+            </svg>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- COST TABLES -->
+  <section class="section earlier" id="costs">
+    <div class="wrap">
+      <div class="sec-head"><h2 class="h2">Cost tables from the older tests</h2></div>
+      <div class="num-grid">
+          <div>
+            <table>
+              <caption>Apache Flex test: times cheaper than Claude Haiku, per request</caption>
+              <tbody>
+                <tr><th scope="row">Fully used GPU</th><td class="hot">564×</td></tr>
+                <tr><th scope="row">Own always-on server, 10M requests a month</th><td class="hot">11.9×</td></tr>
+                <tr><th scope="row">Own always-on server, 1M requests a month</th><td class="hot">1.2×</td></tr>
+              </tbody>
+            </table>
+            <p>Measured on the Apache Flex tickets, not the infrastructure test. On its own always-on server, 10× cheaper starts at about 8.4M requests a month. Small clients will share a server. <span class="soon">Not built yet</span></p>
+          </div>
+          <div>
+            <table>
+              <caption>Banking77 test: cost per 1,000 requests</caption>
+              <tbody>
+                <tr><th scope="row">Claude Haiku, few-shot</th><td>$0.0625</td></tr>
+                <tr><th scope="row">distmo, after simulated review</th><td class="hot">$0.0027</td></tr>
+              </tbody>
+            </table>
+            <p>Mean of 3 runs. The cost is 23× lower on a fully used GPU, including the 4.2% of requests still sent to the LLM. With a whole always-on GPU to itself, the LLM is 9× cheaper at 1M requests a month, about equal at 10M, and distmo is 7.4× lower at 100M.</p>
+          </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRINCIPLES -->
+  <section class="section principles" id="measure">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="kicker" data-reveal>How we measure</p>
+        <h2 class="h2" data-split>Numbers you can check, not numbers that look good.</h2>
+      </div>
+      <div class="tiles" id="tiles"></div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-row">
+    <span>distmo</span>
+    <a href="mailto:ajdanbliev@gmail.com?subject=distmo%20pilot" class="ul">ajdanbliev@gmail.com</a>
+    <a href="https://x.com/distmoai" class="ul">Building in public on X: @distmoai</a>
+    <a href="/" class="ul">Main page</a>
+  </div>
+  <div class="wrap"><p class="fine credits">Data: City of Baton Rouge open data (public domain) and City of Bloomington open data (PDDL). distmo is not connected with either city.<br>Software tickets: Apache Flex issues from <a href="https://zenodo.org/records/15719919">The Public Jira Dataset</a>, Montgomery et al., <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. We filtered the data. Consumer complaints: the Consumer Financial Protection Bureau (CFPB) complaint database. Public data, not customer data.</p></div>
+  <div class="foot-word" data-scene="footword" aria-hidden="true"><span>d</span><span>i</span><span>s</span><span>t</span><span>m</span><span>o</span></div>
+</footer>
+
+<script src="js/data.js"></script>
+<script src="js/effects.js"></script>
+<script src="js/demo.js"></script>
+<script src="js/scenes.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
