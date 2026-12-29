@@ -1,5 +1,5 @@
 /* Results show: every dot is one real test request. The dots tell the results as you scroll.
-   Act 0 a cloud, act 1 the Baton Rouge rows, act 2 two orbs (answered, or passed to a person),
+   Act 0 a cloud, act 1 the Baton Rouge rows, act 2 one ball of 100 dots (86 of them right),
    act 3 the Bloomington rows.
    The text lives in the HTML; this file moves the dots and picks which act is on. Exposed as window.Tickets.
 
@@ -13,8 +13,9 @@
   const BATON = 2881, BLOOM = 2977;      // test requests per city; each table row shows every one of them
   const PER_ROW = [0, BATON, 0, BLOOM];  // dots in one table row, per act
   const DOTS = BATON * 4;                // the most any act needs: four Baton Rouge rows
-  const ANSWERED = Math.round(BATON * 0.37), PASSED = BATON - ANSWERED;
-  const FLOW = 36;                       // dots travelling from distmo to a person
+  const BALL = 100, BALL_RIGHT = 86;     // "in its top 3 for 86 of 100 requests"
+  const BALL_EDGE = 1.08;                // how far round the ball the dots reach, in radians (all 100 face you)
+  const BALL_SWAY = 0.12;                // the ball rocks a little instead of spinning, so it stays countable
 
   /* Share of the pinned scroll at which each act begins. */
   const ACT_STARTS = [0, 0.16, 0.44, 0.7];
@@ -29,12 +30,12 @@
   const CLOUD_PAD = 34, CLOUD_FADE = 1.1; // room around the cloud's text, and how fast the cloud thins out
   const SWAY_PX = 9;
   const PUSH_RADIUS = 90, PUSH_PX = 26;
-  const LABEL_ROOM = 44;                 // space kept under each round shape for its label
+  const LABEL_ROOM = 62, LABEL_GAP = 14; // space kept under the ball for its caption
   const ROUND_FROM = 4;                  // dots this big are drawn as circles, smaller ones as squares
   const GOLDEN = Math.PI * (3 - Math.sqrt(5));
 
-  const OFF = 0, GREY_LOW = 1, GREY = 2, ORANGE_LOW = 3, ORANGE = 4;
-  const TONES = ['#2b2c2e', '#5c5f63', '#a4a8ad', '#a83606', '#ff4d00'];
+  const OFF = 0, GREY_LOW = 1, GREY = 2, ORANGE = 3;
+  const TONES = ['#2b2c2e', '#5c5f63', '#a4a8ad', '#ff4d00'];
 
   const $ = (id) => document.getElementById(id);
   const easeOut = (t) => 1 - Math.pow(1 - t, 3);
@@ -64,12 +65,12 @@
       const left = r.left - base.left, top = r.top - base.top;
       return { x: left, y: top, w: r.width, h: r.height, cx: left + r.width / 2, cy: top + r.height / 2 };
     };
-    /* A round shape inside a slot; its label (in the HTML) hangs just below it through --below. */
-    const hang = (el, below) => el.style.setProperty('--below', `${Math.round(below)}px`);
-    const round = (el) => {
-      const b = box(el), r = Math.max(8, Math.min(b.w / 2, b.h / 2 - LABEL_ROOM));
-      hang(el, r);
-      return { ...b, r };
+    /* The ball fills its slot; the caption (in the HTML) hangs just below it through --below. */
+    const ball = (el) => {
+      const b = box(el), r = Math.max(8, Math.min(b.w / 2, (b.h - LABEL_ROOM) / 2));
+      const cy = b.cy - LABEL_ROOM / 2;
+      el.style.setProperty('--below', `${Math.round(cy + r - b.y + LABEL_GAP)}px`);
+      return { cx: b.cx, cy, r };
     };
     const dpr = Math.min(window.devicePixelRatio || 1, dprCap);
     W = base.width; H = base.height;
@@ -77,7 +78,7 @@
     canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     scatterCloud(box(acts[0]), box(acts[0].querySelector('.act-text')));
-    L = { rows: groups.map((g) => g.bars.map(box)), orb: round($('slotOrb')), asked: round($('slotAsked')) };
+    L = { rows: groups.map((g) => g.bars.map(box)), ball: ball($('slotBall')) };
   }
 
   /* Scatter every ticket inside the screen, densest around the text but never on it. */
@@ -136,43 +137,35 @@
     g.scores.forEach((m, i) => aimRow(L.rows[which][i], i * count, count, m, g.top));
   }
 
-  function aimSphere(b, from, count, time, low, high) {
-    const R = b.r;
-    const size = clamp(R * 0.028, 2, 7);
-    const cosS = Math.cos(time * 0.3), sinS = Math.sin(time * 0.3);
-    for (let i = 0; i < count; i++) {
-      const v = 1 - ((i + 0.5) / count) * 2, rr = Math.sqrt(1 - v * v), th = GOLDEN * i;
-      const px = Math.cos(th) * rr, pz = Math.sin(th) * rr;
-      const depth = (pz * cosS - px * sinS + 1) / 2;
-      const j = from + i;
-      tx[j] = b.cx + (px * cosS + pz * sinS) * R;
-      ty[j] = b.cy + v * R;
-      ts[j] = size * (0.45 + depth * 0.75);
-      tone[j] = depth > 0.45 ? high : low;
-      rate[j] = 4 + ra[i] * 3;
-    }
-  }
+  /* 100 places on the side of a ball that faces you. The 14 wrong ones sit together, lower right. */
+  const ballSpots = (() => {
+    const depth = 1 - Math.cos(BALL_EDGE), rim = Math.sin(BALL_EDGE);
+    const spots = Array.from({ length: BALL }, (_, i) => {
+      const angle = Math.acos(1 - ((i + 0.5) / BALL) * depth), a = i * GOLDEN, d = Math.sin(angle) / rim;
+      return { x: Math.cos(a) * d, y: Math.sin(a) * d, near: Math.sqrt(Math.cos(angle)) };
+    });
+    const corner = (p) => Math.hypot(p.x - 0.72, p.y - 0.72);
+    return spots.sort((p, q) => corner(q) - corner(p));   // farthest from that corner first, so the last 14 are the group
+  })();
 
-  function aimAsk(time) {
-    const a = L.orb, b = L.asked;
+  /* Every request flies into one of the 100 dots. */
+  function aimBall(time) {
+    const b = L.ball, turn = Math.sin(time * 0.5) * BALL_SWAY, c = Math.cos(turn), n = Math.sin(turn);
+    const reach = b.r * 0.94, size = b.r * 0.135;
     shrinkFrom(BATON);
-    aimSphere(a, 0, ANSWERED, time, ORANGE_LOW, ORANGE);
-    aimSphere(b, ANSWERED, PASSED, -time, GREY_LOW, GREY);
-    const lift = a.r * 0.6;
-    for (let k = 0; k < FLOW; k++) {
-      const i = BATON + k;
-      const u = (time * 0.22 + k / FLOW) % 1, arc = Math.sin(u * Math.PI);
-      tx[i] = a.cx + (b.cx - a.cx) * u + arc * lift * (ra[k] - 0.5);
-      ty[i] = a.cy + (b.cy - a.cy) * u - arc * lift * rb[k];
-      ts[i] = arc * 4.5;
-      tone[i] = u < 0.5 ? ORANGE : GREY;
-      rate[i] = 14;
+    for (let i = 0; i < BATON; i++) {
+      const k = i % BALL, p = ballSpots[k];
+      tx[i] = b.cx + (p.x * c - p.y * n) * reach;
+      ty[i] = b.cy + (p.x * n + p.y * c) * reach;
+      ts[i] = size * p.near;
+      tone[i] = k < BALL_RIGHT ? ORANGE : GREY;
+      rate[i] = 3 + ra[i] * 4;
     }
   }
 
   function aim(which, time) {
     if (which === 0) aimCloud(time);
-    else if (which === 2) aimAsk(time);
+    else if (which === 2) aimBall(time);
     else aimRows(which);
   }
 
