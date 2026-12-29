@@ -248,10 +248,14 @@ h1, h2, h3, p { margin: 0; }
 }
 
 /* ---------- statement ---------- */
-.statement { height: 150vh; position: relative; }
-.statement .wrap { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; }
-.statement-text { font-size: clamp(40px, 7.2vw, 112px); line-height: 1; font-weight: 600; letter-spacing: -.06em; text-wrap: balance; }
-.statement-long { font-size: clamp(26px, min(4vw, 6.4vh), 60px); line-height: 1.12; letter-spacing: -.045em; max-width: 26em; text-wrap: pretty; }
+.statement { position: relative; }
+.statement.is-live { height: 300vh; }
+.statement:not(.is-live) { padding-block: var(--sec); }
+.is-live .wrap { position: sticky; top: 0; height: 100vh; height: 100svh; display: flex; align-items: center; }
+.statement-text { position: relative; z-index: 1; } /* the dots come out from behind the letters */
+.statement canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.statement-text { font-size: clamp(40px, min(7.2vw, 13vh), 112px); line-height: 1; font-weight: 600; letter-spacing: -.06em; text-wrap: balance; }
+.st-line { display: block; } .st-line + .st-line { margin-top: .36em; }
 .statement-text .sw-w { color: #5f666c; transition: color .3s linear; }
 .statement-text .sw-w.lit { color: var(--ink); }
 
@@ -496,8 +500,6 @@ h1, h2, h3, p { margin: 0; }
   *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; transition-delay: 0s !important; }
   [data-reveal], .sw-word { opacity: 1 !important; transform: none !important; filter: none !important; }
   .hero { height: 100vh; }
-  .statement { height: auto; padding-block: var(--sec); } .statement .wrap { position: static; height: auto; }
-  .statement-text .sw-w { color: var(--ink); }
   .how { height: auto; } .how-sticky { position: relative; height: auto; padding-block: var(--sec); } .step { opacity: 1; }
   .step p { display: block !important; }
   .flow .chip, .lane-track .chip { animation: none; opacity: 0; }

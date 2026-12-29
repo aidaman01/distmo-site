@@ -235,10 +235,11 @@
     </div>
   </section>
 
-  <!-- COST: the words light up with scroll -->
-  <section class="statement" id="cost" data-scene="statement" aria-label="Cost">
+  <!-- STATEMENT: line 1 lights up, its dots fall and build line 2 (js/statement.js) -->
+  <section class="statement" id="years" data-scene="statement">
     <div class="wrap">
-      <p class="statement-text statement-long" id="statement">For small teams, cost is not the reason to choose distmo: AI models like Claude Haiku are already cheap per request. The reason is that it learns how your team sorts, shows why, and knows when to ask.</p>
+      <canvas aria-hidden="true"></canvas>
+      <p class="statement-text" id="statement"><span class="st-line">Your team has been training it for years.</span> <span class="st-line">They just didn't know it.</span></p>
     </div>
   </section>
 
@@ -430,6 +431,7 @@
 <script src="js/hero.js"></script>
 <script src="js/demo.js"></script>
 <script src="js/scenes.js"></script>
+<script src="js/statement.js"></script>
 <script src="js/tickets.js"></script>
 <script src="js/main.js"></script>
 </body>

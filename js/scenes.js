@@ -1,4 +1,4 @@
-/* Scroll-linked scenes: hero distillation, statement word lighting, review queue,
+/* Scroll-linked scenes: hero distillation, review queue,
    pinned "how it works" steps and the footer wordmark. Exposed as window.Scenes. */
 (function () {
   'use strict';
@@ -24,15 +24,6 @@
   }
 
   /* ---------- builders ---------- */
-  function buildStatement() {
-    const el = $('statement');
-    if (!el) return [];
-    const words = el.textContent.trim().split(/\s+/);
-    el.setAttribute('aria-label', el.textContent.trim());
-    el.innerHTML = words.map((w) => `<span class="sw-w" aria-hidden="true">${esc(w)}</span>`).join(' ');
-    return Array.from(el.querySelectorAll('.sw-w'));
-  }
-
   function buildQueue() {
     const grid = $('queueGrid');
     if (!grid) return null;
@@ -87,13 +78,6 @@
     return clamp(-r.top / (r.height * HERO_LOOSE_SPAN), 0, 1);
   }
 
-  function updateStatement(words, section) {
-    if (!words.length || !section) return;
-    const p = clamp((pinProgress(section) - 0.05) / 0.75, 0, 1);
-    const lit = Math.round(p * words.length);
-    words.forEach((w, i) => w.classList.toggle('lit', i < lit));
-  }
-
   function drawQueue(q, k) {
     const target = Math.round(clamp(k, 0, 1) * QUEUE_SIZE);
     if (target === q.shown) return;
@@ -136,18 +120,15 @@
   function init() {
     buildFlow();
     buildLanes();
-    const words = buildStatement();
     const queue = buildQueue();
 
     const hero = $('hero');
-    const statement = document.querySelector('[data-scene="statement"]');
     const how = $('how');
     const stage = $('stage');
     const steps = Array.from(document.querySelectorAll('#steps .step'));
     const footWord = document.querySelector('[data-scene="footword"]');
 
     if (reduced()) {
-      words.forEach((w) => w.classList.add('lit'));
       if (stage) stage.dataset.active = '2';
       steps.forEach((li) => { li.classList.add('is-on'); li.style.setProperty('--sp', '1'); });
       if (footWord) footWord.style.setProperty('--fp', '1');
@@ -161,7 +142,6 @@
     const update = () => {
       queued = false;
       if (hero) window.Hero.setProgress(heroProgress(hero));
-      updateStatement(words, statement);
       updateHow(how, stage, steps);
       if (footWord) {
         const r = footWord.getBoundingClientRect();

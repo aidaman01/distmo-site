@@ -135,6 +135,7 @@
     if (canvas) window.Hero.init(canvas);
     window.Demo.init();
     window.Scenes.init();
+    if (window.Statement) window.Statement.init();   // only on the main page
     if (window.Tickets) window.Tickets.init();   // only on the main page
 
     window.FX.initReveal();
